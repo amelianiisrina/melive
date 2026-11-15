@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Laporan Praktikum 7</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="/CSS/custom.css">
+        <link rel="stylesheet" href="https://melive.ifportofolio.com/CSS/report.css">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <div class="navbar-brand d-flex align-items-center gap-2">
+                <img src="../images/logo.png" alt="logo" width="40" class="me-2">
+                <span>Laporan Praktikum 7</span>
+            </div>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">Home</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../about.html">About</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../portofolio.html">Projects</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../report.html">Report</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+        <header class="laprak-header text-center">
+            <div class="position-relative" style="z-index:1">
+                <div class="hero-badge">Aplikasi Mobile</div>
+                <h1>Laporan Praktikum 7</h1>
+                <p>List, Grid, Gambar, dan Asset pada ResepKu</p>
+            </div>
+        </header>
+
+    <!-- Konten Utama -->
+        <section class="content-section">
+            <div class="container">
+                <div class="row g-4">
+
+                <!-- Daftar Isi -->
+                    <div class="col-lg-3 d-none d-lg-block">
+                        <div class="toc-sticky">
+                            <div class="toc-card">
+                                <div class="toc-title"><i class="bi bi-journal-bookmark-fill me-2" style="color:var(--rose-accent)"></i>Daftar Isi</div>
+                                <a class="toc-link" href="#pendahuluan">
+                                    <i class="bi bi-chevron-right"></i>A. Pendahuluan</a>
+                                <a class="toc-link" href="#tujuan">
+                                    <i class="bi bi-chevron-right"></i>B. Tujuan Praktikum</a>
+                                <a class="toc-link" href="#tools">
+                                    <i class="bi bi-chevron-right"></i>C. Alat & Tools</a>
+                                <a class="toc-link" href="#praktikum">
+                                    <i class="bi bi-chevron-right"></i>D. Pelaksanaan Praktikum</a>
+                                <a class="toc-link" href="#analisis">
+                                    <i class="bi bi-chevron-right"></i>E. Pertanyaan Analisis</a>
+                                <a class="toc-link" href="#latihan">
+                                    <i class="bi bi-chevron-right"></i>F. Latihan</a>
+                                <a class="toc-link" href="#github">
+                                    <i class="bi bi-chevron-right"></i>G. Repository Github</a>
+                            </div>
+                        </div>
+                    </div>
+
+                <!-- Materi -->
+                <div class="col-lg-9">
+
+                    <!-- A. Pendahuluan -->
+                    <div class="laprak-card" id="pendahuluan">
+                        <div class="card-header-custom">
+                            <div class="section-letter">A</div>
+                            <h3>Pendahuluan</h3>
+                        </div>
+                        <div class="card-body-custom">
+                            <p>Praktikum ini membahas penggunaan <strong>Image</strong> dan <strong>Scrollable Widget</strong> pada Flutter
+                                dalam pengembangan aplikasi ResepKu. Materi meliputi perbedaan penggunaan <code>Image.asset</code> untuk menampilkan
+                                gambar yang tersimpan di dalam project dan <code>Image.network</code> untuk menampilkan gambar dari URL internet, 
+                                termasuk penanganan kondisi loading dan error saat gambar diunduh. Selain itu, praktikum membahas penggunaan
+                                <code>ListView.builder</code> untuk menampilkan data dalam bentuk beberapa kolom. Kedua konsep tersebut diterapkan
+                                pada aplikasi ResepKu untuk menampilkan logo, foto resep, serta daftar resep dalam tampilan list dan grid secara efisien
+                                melalui mekanisme lazy loading.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- B. Tujuan -->
+                    <div class="laprak-card" id="tujuan">
+                        <div class="card-header-custom">
+                            <div class="section-letter">B</div>
+                            <h3>Tujuan</h3>
+                        </div>
+                        <div class="card-body-custom">
+                            <div class="row g-3 mb-2">
+                                <div class="col-md-6">
+                                    <div class="tugas-item h-100">
+                                    <h6><i class="bi bi-image me-2" style="color:var(--rose-accent)"></i>Pengelolaan Asset Gambar dan Font</h6>
+                                    <p>Mendaftarkan asset gambar dan custom font melalui <code>pubspec.yaml</code>, serta menggunakannya dengan 
+                                        <code>Image.asset</code> dan <code>ThemeData</code>.
+                                    </p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="tugas-item h-100">
+                                    <h6><i class="bi bi-cloud-download me-2" style="color:var(--rose-accent)"></i>Menampilkan Gambar dari Internet</h6>
+                                    <p>Menggunakan <code>Image.network</code> untuk menampilkan gambar dari internet serta menerapkan loading state dan
+                                        error state.
+                                    </p>
+                                    </div>
+                                </div>
+                                </div>
+                            <div class="row g-3 mb-2">
+                                <div class="col-md-6">
+                                    <div class="tugas-item h-100">
+                                    <h6><i class="bi bi-grid me-2" style="color:var(--rose-accent)"></i>Menampilkan Data secara Dinamis</h6>
+                                    <p>Menggunakan <code>ListView.builder</code> dan <code>GridView.builder</code> untuk menampilkan data dalam bentuk
+                                        daftar dan grid secara efisien.
+                                    </p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="tugas-item h-100">
+                                    <h6><i class="bi bi-arrow-left-right me-2" style="color:var(--rose-accent)"></i>Pengaturan Tampilan List dan Grid</h6>
+                                    <p>Menerapkan state lokal menggunakan <code>setState()</code> untuk mengganti tampilan list dan grid tanpa mengganggu pengelolaan
+                                        state favorit melalui Provider.
+
+                                    </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- C. Tools -->
+                    <div class="laprak-card" id="tools">
+                        <div class="card-header-custom">
+                            <div class="section-letter">C</div>
+                            <h3>Alat dan Tools yang Digunakan</h3>
+                        </div>
+                        <div class="card-body-custom">
+                            <div class="pill-list">
+                                <div class="pill"><i class="bi bi-laptop"></i>Laptop</div>
+                                <div class="pill"><i class="bi bi-code-square"></i>Flutter SDK</div>
+                                <div class="pill"><i class="bi bi-code-slash"></i>VS Code</div>
+                                <div class="pill"><i class="bi bi-braces"></i>Dart</div>
+                                <div class="pill"><i class="bi bi-box-seam"></i>Package Provider</div>
+                                <div class="pill"><i class="bi bi-git"></i>GIT</div>
+                                <div class="pill"><i class="bi bi-google"></i>Google Chrome</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- D. Pelaksanaan Praktikum -->
+                    <div class="laprak-card" id="praktikum">
+                        <div class="card-header-custom">
+                            <div class="section-letter">D</div>
+                            <h3>Pelaksanaan Praktikum</h3>
+                        </div>
+                        <div class="card-body-custom step-content">
+                            <div class="step-item">
+                                <div class="step-num">1</div>
+                                <div class="step-content">
+                                    <h5>Checkpoint 1 (Bagian A)</h5>
+                                    <p>Home dengan logo di AppBar dan seluruh teks memakai font Poppins.</p>
+                                    <img src="../images/gambar222.png" class="laprak-img" alt="Homepage dengan logo di AppBar dan font Poppins.">
+                                    <p>Perbandingan dengan Homepage Modul 6.</p>
+                                    <img src="../images/gambar207.png" class="laprak-img" alt="Homepage Modul 6.">
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-num">2</div>
+                                <div class="step-content">
+                                    <h5>Checkpoint 2 (Bagian B)</h5>
+                                    <p>Home dengan thumbnail foto resep, dan Home ketika error state aktif (gambar placeholder tampil).</p>
+                                    <img src="../images/gambar223.png" class="laprak-img" alt="Homepage dengan gambar placeholder tampil.">
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-num">3</div>
+                                <div class="step-content">
+                                    <h5>Checkpoint 3 (Bagian D)</h5>
+                                    <p>Uji Skenario</p>
+                                        <table class="laprak-table">
+                                            <thead>
+                                                <tr><th>Skenario</th><th>Hasil yang Diharapkan</th><th>Kesesuaian</th></tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>Buka aplikasi</td>
+                                                    <td>Logo di AppBar, font Poppins, thumbnail foto di setiap resep</td>
+                                                    <td><img src="../images/gambar224.png" class="laprak-img" alt="Skenario 1"></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Tekan tombol grid di AppBar</td>
+                                                    <td>Resep tampil sebagai kartu dua kolom, ikon tombol berubah menjadi ikon list</td>
+                                                    <td><img src="../images/gambar225.png" class="laprak-img" alt="Skenario 2"></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Di mode grid, tap ikon hati pada Margherita</td>
+                                                    <td>Ikon merah dan badge bertambah</td>
+                                                    <td><img src="../images/gambar226.png" class="laprak-img" alt="Skenario 3"></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Kembali ke mode list</td>
+                                                    <td>Ikon hati Margherita tetap merah</td>  
+                                                    <td><img src="../images/gambar227.png" class="laprak-img" alt="Skenario 4"></td>                                    
+                                                </tr>
+                                                <tr>
+                                                    <td>Tap kartu Alfredo di mode grid</td>
+                                                    <td>Halaman detail terbuka dengan foto besar di atas</td>
+                                                    <td><img src="../images/gambar228.png" class="laprak-img" alt="Skenario 5"></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Aktifkan mode pesawat, tutup dan buka aplikasi</td>
+                                                    <td>Gambar placeholder tampil tanpa error merah</td>
+                                                    <td><img src="../images/gambar229.png" class="laprak-img" alt="Skenario 6"></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                </div>
+                            </div>  
+                            <div class="step-item">
+                                <div class="step-num">4</div>
+                                <div class="step-content">
+                                    <h5>Perhitungan Langkah C.3</h5>
+                                    <table class="laprak-table">
+                                        <thead>
+                                            <tr><th>Yang Dihitung</th><th>Hasil</th></tr>
+                                            <tbody>
+                                                <tr>
+                                                    <td>Lebar kartu (dp)</td>
+                                                    <td><p><strong>Lebar kartu = (360 - 2(8) - 8) / 2</strong></p>
+                                                        <p>Lebar kartu = 336 / 2 = <strong>168 dp</strong></p>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Tinggi kartu (dp)</td>
+                                                    <td><p><strong>Tinggi kartu = 168 / (3 / 4)</strong></p>
+                                                        <p>Tinggi kartu = <strong>224 dp</strong></p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </thead>
+                                    </table>
+                                </div>
+                            </div>   
+                        </div>
+                    </div>
+                    
+                    <!-- E. Pertanyaan Analisis -->
+                    <div class="laprak-card" id="analisis">
+                        <div class="card-header-custom">
+                            <div class="section-letter">E</div>
+                            <h3>Pertanyaan Analisis</h3>
+                        </div>
+
+                        <div class="card-body-custom step-content">
+
+                            <div class="step-item">
+                                <div class="step-num">1</div>
+                                <div class="step-content">
+                                    <h5>Pada skenario 3 dan 4 Langkah D.2, status favorit tetap sama walaupun tampilan berganti dari grid ke list.
+                                        Padahal RecipeGridCard dan RecipeTile adalah dua widget yang berbeda. Jelaskan mengapa, dengan mengaitkannya
+                                        pada Modul 6.
+                                    </h5>
+                                    <p>Status favorit tetap sama karena pengelolaan data favorit dilakukan secara terpusat menggunakan <strong>Provider</strong>,
+                                        bukan disimpan sebagai state lokal pada <code>RecipeGridCard</code> atau <code>RecipeTile</code>. Sesuai Modul 6, Provider
+                                        memungkinkan beberapa widget mengakses dan menggunakan state yang sama, sehingga meskipun tampilan berubah dari grid 
+                                        ke list, status favorit setiap resep tetap tersimpan dan ditampilkan secara konsisten.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-num">2</div>
+                                <div class="step-content">
+                                    <h5>Di dalam <code>loadingBuilder</code> terdapat baris <code>if (loadingProgress == null) return child;</code>. Apa yang akan 
+                                        yang akan tampil jika baris tersebut dihapus? Jelaskan alasannya.    
+                                    </h5>
+                                    <p>Jika baris tersebut dihapus, widget akan terus menampilkan tampilan loading meskipun gambar sudah selesai diunduh.
+                                        Hal ini terjadi karena <code>loadingProgress</code> bernilai null ketika proses pengunduhan selesai, sehingga baris tersebut 
+                                        diperlukan untuk menampilkan gambar asli melalui <code>child</code> setelah proses loading berakhir.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-num">3</div>
+                                <div class="step-content">
+                                    <h5>Hitung berapa pixel foto thumbnail yang di-decode dengan dan tanpa <code>cacheWidth: 168</code>, jika foto asli dari server
+                                        berukuran 1200 x 800 pixel. Apa akibatnya bagi memori ketika datanya menjadi 50 resep pada Modul 8?
+                                    </h5>
+                                    <p>Tanpa <code>cacheWidth</code>, gambar akan di-decode dengan ukuran asli 1200 x 800 = 960.000 pixel. Dengan <code>cacheWidth: 168</code>,
+                                        ukuran hasil decode menjadi sekitar 168 x 112 = 18.816 pixel dengan mempertahankan rasio gambar. Penggunaan <code>cacheWidth</code> 
+                                        mengurangi penggunaan memori secara signifikan, terutama ketika jumlah resep bertambah menjadi 50, karena gambar yang ditampilkan tidak perlu 
+                                        menggunakan resolusi sebesar gambar aslinya.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-num">4</div>
+                                <div class="step-content">
+                                    <h5>Logo memakai <code>Image.asset</code>, sedangkan foto resep memakai <code>Image.network</code>. Mengapa logo tidak sebaiknya
+                                        diambil dari internet, dan mengapa foto resep tidak dimasukkan ke asset?
+                                    </h5>
+                                    <p>Logo sebaiknya menggunakan <code>Image.asset</code> karena merupakan bagian tetap dari aplikasi sehingga dapat langsung ditampilkan tanpa koneksi internet dan tidak bergantung pada server.
+                                        Sementara itu, foto resep menggunakan <code>Image.network</code> karena sumber gambarnya berasal dari internet dan jumlahnya dapat
+                                        bertambah atau berubah, sehingga tidak perlu memasukkan seluruh gambar ke dalam asset aplikasi yang dapat memperbesar ukuran APK.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- F. Latihan -->
+                    <div class="laprak-card" id="latihan">
+                        <div class="card-header-custom">
+                            <div class="section-letter">F</div>
+                            <h3>Latihan</h3>
+                        </div>
+
+                        <div class="card-body-custom step-content">
+
+                            <div class="step-item">
+                                <div class="step-num">1</div>
+                                <div class="step-content">
+                                    <h5>Latihan 1</h5>
+                                    <p>Menambahkan fitur filter cuisine menggunakan <code>ChoiceChip</code> pada halaman Home. Pengguna dapat memilih
+                                        kategori "Semua" atau cuisine tertentu untuk menampilkan resep sesuai kategori yang dipilih, baik dalam tampilan list 
+                                        maupun grid.
+                                    </p>
+                                    <table class="laprak-table">
+                                        <thead>
+                                            <tr><th>File Program</th><th>Dokumentasi Kode Program</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><code>home_page.dart</code></td>
+                                                <td><img src="../images/gambar230.png" class="laprak-img" alt="home_page.dart"></td>
+                                        </tbody>
+                                    </table>
+                                    <p>Berikut merupakan hasil implementasi fitur filter cuisine pada aplikasi ResepKu. Pengguna dapat memilih kategori melalui 
+                                        deretan ChoiceChip yang dapat digeser ke samping. Daftar resep akan menyesuaikan kategori yang dipilih pada tampilan list maupun grid.
+                                    </p>
+                                    <div class="row g-3 mb-2">
+                                        <div class="col-md-6">
+                                            <img src="../images/gambar231.png" class="laprak-img" alt="Filter Cuisine pada Tampilan List.">
+                                            <p class="text-center">Filter Cuisine pada Tampilan List.</p>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <img src="../images/gambar232.png" class="laprak-img" alt="Filter Cuisine pada Tampilan Grid.">
+                                            <p class="text-center">Filter Cuisine pada Tampilan Grid.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="step-item">
+                                <div class="step-num">2</div>
+                                <div class="step-content">
+                                    <h5>Latihan 2</h5>
+                                    <p>Memperbaiki tampilan halaman Favorit menggunakan <code>ListView.separated</code> untuk menampilkan daftar resep 
+                                        dengan pemisah antar item. Setiap resep dilengkapi thumbnail menggunakan <code>RecipeImage</code> dan dapat dihapus 
+                                        dengan menggeser item ke kiri menggunakan <code>Dismissible</code>. Setelah resep dihapus, aplikasi menampilkan 
+                                        <code>SnackBar</code> berisi nama resep yang dihapus.
+                                    <table class="laprak-table">
+                                        <thead>
+                                            <tr><th>File Program</th><th>Dokumentasi Kode Program</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><code>favorite_page.dart</code></td>
+                                                <td><img src="../images/gambar233.png" class="laprak-img" alt="favorite_page.dart"></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <p>Berikut merupakan hasil implementasi halaman Favorit pada aplikasi ResepKu. Setiap resep ditampilkan dengan thumbnail dan pemisah 
+                                        antar item. Pengguna dapat menghapus resep melalui fitur swipe-to-delete, kemudian aplikasi menampilkan pemberitahuan 
+                                        melalui <code>SnackBar</code>.
+                                    </p>
+                                    <div class="row g-3 mb-2">
+                                        <div class="col-md-6">
+                                            <img src="../images/gambar234.png" class="laprak-img" alt="Tampilan Halaman Favorit.">
+                                            <p class="text-center">Tampilan Halaman Favorit.</p>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <img src="../images/gambar235.png" class="laprak-img" alt="SnackBar Setelah Resep Dihapus">
+                                            <p class="text-center">SnackBar Setelah Resep Dihapus.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="step-item">
+                                <div class="step-num">3</div>
+                                <div class="step-content">
+                                    <h5>Latihan 3</h5>
+                                    <p>Mengubah halaman detail resep menggunakan <code>CustomScrollView</code> dan <code>SliverAppBar</code> dengan properti <code>pinned</code> dan 
+                                        <code>expandedHeight</code>. Foto resep ditampilkan sebagai background <code>FlexibleSpaceBar</code> menggunakan package <code>cached_network_image</code>.
+                                        Informasi porsi dan judul bahan ditampilkan melalui <code>SliverToBoxAdapter</code>, sedangkan daftar bahan menggunakan <code>SliverList.builder</code>.
+                                    </p>
+                                    <table class="laprak-table">
+                                        <thead>
+                                            <tr><th>File Program</th><th>Dokumentasi Kode Program</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><code>detail_page.dart</code></td>
+                                                <td><img src="../images/gambar236.png" class="laprak-img" alt="detail_page.dart"></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <p>Berikut merupakan hasil implementasi halaman detail resep menggunakan <code>SliverAppBar</code>. Ketika halaman digulir ke bawah, foto resep akan mengecil 
+                                        sementara AppBar tetap berada di bagian atas layar. Informasi porsi dan daftar bahan tetap dapat diakses.
+                                    </p>
+                                    <div class="row g-3 mb-2">
+                                        <div class="col-md-6">
+                                            <img src="../images/gambar237.png" class="laprak-img" alt="Tampilan Detail Sebelum Di-scroll.">
+                                            <p class="text-center">Tampilan Detail Sebelum Di-scroll.</p>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <img src="../images/gambar238.png" class="laprak-img" alt="Tampilan Detail Setelah Di-scroll.">
+                                            <p class="text-center">Tampilan Detail Setelah Di-scroll.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    
+
+                    <!-- G. Repository Github -->
+                    <div class="laprak-card" id="github">
+                        <div class="card-header-custom">
+                            <div class="section-letter">G</div>
+                            <h3>Repository Github</h3>
+                        </div>
+                        <div class="card-body-custom">
+                            <p>Kode project praktikum dapat diakses melalui repository Github berikut.</p>
+                            <a href="https://github.com/amelianiisrina/2411532009_KelasA_AppMob_ResepKu/tree/praktikum-07" class="btn-pink" target="_blank">
+                                <i class="bi bi-github"></i> Buka Github
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="container text-center mt-5">
+                        <a href="../apmob.html" class="btn-pink" target="_blank"><i class="bi bi-arrow-left"></i>BACK</a>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="footer">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-6 mb-4 mb-md-0">
+                            <h5>Niisrina Amelia</h5>
+                            <p>A computer science student who loves trying out new things and exploring creative ideas. Based in Padang, Indonesia.</p>
+                            <p style="font-size:0.82rem;">&copy; 2025 Niisrina Amelia. All rights reserved.</p>
+                        </div>
+
+                        <div class="col-6">
+                            <h5 class="text-center mb-4">Contact</h5>
+                            <div class="row justify-content-center g-3">
+                                <div class="col-3 d-flex justify-content-center contact-icon">
+                                    <a href="https://www.instagram.com/rnliea?igsh=ODRmOW8xZ2VuMGZ5" target="_blank" style="text-decoration: none;">
+                                        <i class="bi bi-instagram" style="font-size: 40px"></i>
+                                    </a>
+                                </div>
+
+                                <div class="col-3 d-flex justify-content-center contact-icon">
+                                    <a href="https://id.linkedin.com/in/niisrina-amelia-41481531b" target="_blank" style="text-decoration: none;">
+                                        <i class="bi bi-linkedin" style="font-size: 40px"></i>
+                                    </a>
+                                </div>
+
+                                <div class="col-3 d-flex justify-content-center contact-icon">
+                                    <a href="mailto:amelianiisrina@gmail.com" style="text-decoration: none;">
+                                        <i class="bi bi-envelope-at" style="font-size: 40px"></i>
+                                    </a>
+                                </div>
+
+                                <div class="col-3 d-flex justify-content-center contact-icon">
+                                    <a href="https://discordapp.com/users/1295724095627067434" style="text-decoration: none;">
+                                        <i class="bi bi-discord" style="font-size: 40px"></i>
+                                    </a>
+                                </div> 
+                            </div>
+                        </div>
+                    </div>  
+                </div>
+            </section>
+</body>
+</html>
+                            
