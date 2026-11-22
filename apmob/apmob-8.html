@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Laporan Praktikum 8</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="/CSS/custom.css">
+        <link rel="stylesheet" href="https://melive.ifportofolio.com/CSS/report.css">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <div class="navbar-brand d-flex align-items-center gap-2">
+                <img src="../images/logo.png" alt="logo" width="40" class="me-2">
+                <span>Laporan Praktikum 8</span>
+            </div>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">Home</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../about.html">About</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../portofolio.html">Projects</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../report.html">Report</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+        <header class="laprak-header text-center">
+            <div class="position-relative" style="z-index:1">
+                <div class="hero-badge">Aplikasi Mobile</div>
+                <h1>Laporan Praktikum 8</h1>
+                <p>HTTP Request dan Integrasi API pada ResepKu</p>
+            </div>
+        </header>
+
+    <!-- Konten Utama -->
+        <section class="content-section">
+            <div class="container">
+                <div class="row g-4">
+
+                <!-- Daftar Isi -->
+                    <div class="col-lg-3 d-none d-lg-block">
+                        <div class="toc-sticky">
+                            <div class="toc-card">
+                                <div class="toc-title"><i class="bi bi-journal-bookmark-fill me-2" style="color:var(--rose-accent)"></i>Daftar Isi</div>
+                                <a class="toc-link" href="#pendahuluan">
+                                    <i class="bi bi-chevron-right"></i>A. Pendahuluan</a>
+                                <a class="toc-link" href="#tujuan">
+                                    <i class="bi bi-chevron-right"></i>B. Tujuan Praktikum</a>
+                                <a class="toc-link" href="#tools">
+                                    <i class="bi bi-chevron-right"></i>C. Alat & Tools</a>
+                                <a class="toc-link" href="#praktikum">
+                                    <i class="bi bi-chevron-right"></i>D. Pelaksanaan Praktikum</a>
+                                <a class="toc-link" href="#analisis">
+                                    <i class="bi bi-chevron-right"></i>E. Pertanyaan Analisis</a>
+                                <a class="toc-link" href="#latihan">
+                                    <i class="bi bi-chevron-right"></i>F. Latihan</a>
+                                <a class="toc-link" href="#github">
+                                    <i class="bi bi-chevron-right"></i>G. Repository Github</a>
+                            </div>
+                        </div>
+                    </div>
+
+                <!-- Materi -->
+                <div class="col-lg-9">
+
+                    <!-- A. Pendahuluan -->
+                    <div class="laprak-card" id="pendahuluan">
+                        <div class="card-header-custom">
+                            <div class="section-letter">A</div>
+                            <h3>Pendahuluan</h3>
+                        </div>
+                        <div class="card-body-custom">
+                            <p>Praktikum ini membahas integrasi REST API menggunakan DummyJSON pada pengembangan aplikasi ResepKu.
+                                Materi meliputi penggunaan metode HTTP seperti GET untuk mengambil dan mencari data resep, serta POST, PUT, 
+                                dan DELETE untuk menambah, mengubah, dan menghapus data. Selain itu, praktikum membahas proses pengolahan respons JSON
+                                menjadi objek Recipe serta penanganan berbagai status code HTTP, seperti 200, 400, 404, dan 500. Seluruh konsep tersebut 
+                                diterapkan pada aplikasi ResepKu untuk menghubungkan aplikasi dengan layanan API, menampilkan data resep, melakukan pencarian, 
+                                serta menerapkan operasi CRUD dengan memperhatikan bahwa operasi POST, PUT, dan DELETE pada DummyJSON bersifat simulasi.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- B. Tujuan -->
+                    <div class="laprak-card" id="tujuan">
+                        <div class="card-header-custom">
+                            <div class="section-letter">B</div>
+                            <h3>Tujuan</h3>
+                        </div>
+                        <div class="card-body-custom">
+                            <div class="row g-3 mb-2">
+                                <div class="col-md-6">
+                                    <div class="tugas-item h-100">
+                                    <h6><i class="bi bi-filetype-json me-2" style="color:var(--rose-accent)"></i>Struktur JSON dan Model Recipe</h6>
+                                    <p>Membaca struktur respons JSON dari REST API dan mengubahnya menjadi objek Recipe menggunakan factory <code>fromJson()</code>.
+                                    </p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="tugas-item h-100">
+                                    <h6><i class="bi bi-cloud-arrow-down me-2" style="color:var(--rose-accent)"></i>Integrasi REST API dengan HTTP</h6>
+                                    <p>Melakukan request GET menggunakan package <code>http</code> melalui class service untuk mengambil data resep dari
+                                        DummyJSON.
+                                    </p>
+                                    </div>
+                                </div>
+                                </div>
+                            <div class="row g-3 mb-2">
+                                <div class="col-md-6">
+                                    <div class="tugas-item h-100">
+                                    <h6><i class="bi bi-arrow-repeat me-2" style="color:var(--rose-accent)"></i>Pengelolaan Data Asinkron</h6>
+                                    <p>Menggunakan <code>FutureBuilder</code> untuk menampilkan data dengan loading state, error state, tombol coba lagi, dan fitur 
+                                        pull-to-refresh.
+                                    </p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="tugas-item h-100">
+                                    <h6><i class="bi bi-cloud-arrow-up me-2" style="color:var(--rose-accent)"></i>Pengiriman Data dengan POST</h6>
+                                    <p>Mengirim data resep baru melalui request POST dari form serta menangani respons yang diberikan oleh REST API.
+                                    </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- C. Tools -->
+                    <div class="laprak-card" id="tools">
+                        <div class="card-header-custom">
+                            <div class="section-letter">C</div>
+                            <h3>Alat dan Tools yang Digunakan</h3>
+                        </div>
+                        <div class="card-body-custom">
+                            <div class="pill-list">
+                                <div class="pill"><i class="bi bi-laptop"></i>Laptop</div>
+                                <div class="pill"><i class="bi bi-code-square"></i>Flutter SDK</div>
+                                <div class="pill"><i class="bi bi-code-slash"></i>VS Code</div>
+                                <div class="pill"><i class="bi bi-braces"></i>Dart</div>
+                                <div class="pill"><i class="bi bi-box-seam"></i>Package Provider</div>
+                                <div class="pill"><i class="bi bi-git"></i>GIT</div>
+                                <div class="pill"><i class="bi bi-google"></i>Google Chrome</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- D. Pelaksanaan Praktikum -->
+                    <div class="laprak-card" id="praktikum">
+                        <div class="card-header-custom">
+                            <div class="section-letter">D</div>
+                            <h3>Pelaksanaan Praktikum</h3>
+                        </div>
+                        <div class="card-body-custom step-content">
+                            <div class="step-item">
+                                <div class="step-num">1</div>
+                                <div class="step-content">
+                                    <h5>Tabel Langkah A.1</h5>
+                                    <table class="laprak-table">
+                                        <thead>
+                                            <tr><th>Pertanyaan</th><th>Jawaban</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>Nilai total</td>
+                                                <td>50</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Key yang berisi daftar resep</td>
+                                                <td><code>recipes</code></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Tipe <code>rating</code> pertama</td>
+                                                <td><code>double (4.6)</code></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Tiga key resep yang belum ada di model Recipe Modul 7</td>
+                                                <td><code>tags</code>, <code>userId</code>, <code>reviewCount</code>, dan <code>mealType</code>.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-num">2</div>
+                                <div class="step-content">
+                                    <h5>Checkpoint 1 (Bagian B)</h5>
+                                    <table class="laprak-table">
+                                        <thead>
+                                            <tr><th>Keterangan</th><th>Dokumentasi</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>Indikator loading</td>
+                                                <td><img src="../images/gambar239.png" class="laprak-img" alt="Indikator Loading"></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Resep dari Server</td>
+                                                <td><img src="../images/gambar240.png" class="laprak-img" alt="Resep dari Server"></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Halaman Detail yang Menampilkan Langkah</td>
+                                                <td><img src="../images/gambar241.png" class="laprak-img" alt="Halaman Detail yang Menampilkan"></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-num">3</div>
+                                <div class="step-content">
+                                    <h5>Checkpoint 2 (Bagian B)</h5>
+                                        <table class="laprak-table">
+                                            <thead>
+                                                <tr><th>Keterangan</th><th>Dokumentasi</th></tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>ErrorView saaat mode pesawat aktif</td>
+                                                    <td><img src="../images/gambar242.png" class="laprak-img" alt="ErrorView saat mode pesawat aktif"></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Pull-to-refresh</td>
+                                                    <td><img src="../images/gambar243.png" class="laprak-img" alt="Pull-to-refresh yang sedang berjalan"></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                </div>
+                            </div>  
+                            <div class="step-item">
+                                <div class="step-num">4</div>
+                                <div class="step-content">
+                                    <h5>Checkpoint 3 (Bagian C)</h5>
+                                    <table class="laprak-table">
+                                        <thead>
+                                            <tr><th>Keterangan</th><th>Dokumentasi</th></tr>
+                                            <tbody>
+                                                <tr>
+                                                    <td>Form dengan pesan validasi</td>
+                                                    <td><img src="../images/gambar244.png" class="laprak-img" alt="Form dengan pesan validasi"></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>SnackBar berisi id dari server setelah dikirim</td>
+                                                    <td><img src="../images/gambar245.png" class="laprak-img" alt="SnackBar berisi id dari server setelah resep dikirim"></td>
+                                                </tr>
+                                            </tbody>
+                                        </thead>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-num">5</div>
+                                <div class="step-content">
+                                    <h5>Uji Skenario</h5>
+                                    <table class="laprak-table">
+                                        <thead>
+                                            <tr><th>Skenario</th><th>Hasil yang Diharapkan</th><th>Kesesuaian</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>Buka aplikasi</td>
+                                                <td>Indikator loading, lalu 50 resep dari server</td>
+                                                <td><div class="row g-3 mb-4">
+                                                    <div class="col-md-6">
+                                                        <img src="../images/gambar239.png" class="laprak-img" alt="Skenario 1">
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <img src="../images/gambar240.png" class="laprak-img" alt="Skenario 1">
+                                                    </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Tandai dua resep sebagai favorit, lalu tarik untuk refresh</td>
+                                                <td>Ikon hati kedua resep tetap merah dan badge tetap 2</td>
+                                                <td><div class="row g-3 mb-4">
+                                                    <div class="col-md-6">
+                                                        <img src="../images/gambar246.png" class="laprak-img" alt="Skenario 2">
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <img src="../images/gambar247.png" class="laprak-img" alt="Skenario 2">
+                                                    </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Tekan tombol grid, lalu kembali ke list</td>
+                                                <td>Tidak ada indikator loading baru</td>
+                                                <td><img src="../images/gambar248.png" class="laprak-img" alt="Skenario 3"></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Buka detail salah satu resep</td>
+                                                <td>Foto, porsi, bahan, dan langkah memasak tampil</td>  
+                                                <td><img src="../images/gambar249.png" class="laprak-img" alt="Skenario 4"></td>                                    
+                                            </tr>
+                                            <tr>
+                                                <td>Mode pesawat, lalu hot restart</td>
+                                                <td>Errorview dengan tombol "Coba lagi"</td>
+                                                <td><img src="../images/gambar242.png" class="laprak-img" alt="Skenario 5"></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Matikan mode pesawat, tekan "Coba lagi"</td>
+                                                <td>Daftar resep tampil kembali</td>
+                                                <td><img src="../images/gambar240.png" class="laprak-img" alt="Skenario 6"></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Kirim resep baru melalui tombol +</td>
+                                                <td>SnackBar berisi id dari server</td>
+                                                <td><img src="../images/gambar245.png" class="laprak-img" alt="Skenario 7"></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>   
+                        </div>
+                    </div>
+                    
+                    <!-- E. Pertanyaan Analisis -->
+                    <div class="laprak-card" id="analisis">
+                        <div class="card-header-custom">
+                            <div class="section-letter">E</div>
+                            <h3>Pertanyaan Analisis</h3>
+                        </div>
+
+                        <div class="card-body-custom step-content">
+
+                            <div class="step-item">
+                                <div class="step-num">1</div>
+                                <div class="step-content">
+                                    <h5>Pada skenario 2, setiap refresh membuat objek Recipe yang baru dari JSON. Mengapa status favorit tetap benar? Hubungkan dengan cara
+                                        FavoriteProvider membandingkan resep (Modul 6).
+                                    </h5>
+                                    <p>Status favorit tetap tersimpan karena FavoriteProvider mengenali resep berdasarkan ID. Jadi, meskipun data resep dibuat ulang setelah refresh,
+                                        resep dengan ID yang sama tetap dianggap sebagai resep yang sama. Karena itu, status favoritnya tidak berubah.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-num">2</div>
+                                <div class="step-content">
+                                    <h5>Pada skenario 3, mengapa menekan tombol grid tidak memunculkan indikator loading? Apa yang akan terjadi jika future ditulis langsung di dalam 
+                                        <code>build()</code>?
+                                    </h5>
+                                    <p>Karena tombol grid hanya mengubah tampilan resep dari list menjadi grid, bukan mengambil data baru dari server. Jika Future ditulis langsung di dalam <code>build()</code>,
+                                        setiap tampilan diperbarui, aplikasi bisa mengirim permintaan data lagi sehingga indikator loading muncul berulang kali.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-num">3</div>
+                                <div class="step-content">
+                                    <h5>HomePage tidak memanggil http.get secara langsung, melainkan melalui RecipeService. Sebutkan dua keuntungan cara ini.
+                                    </h5>
+                                    <p>Pertama, kode menjadi lebih rapi karena proses memanggil data dari server dipisahkan dari kode tampilan aplikasi. Kedua, RecipeService bisa digunakan 
+                                        kembali di halaman lain tanpa harus menulis ulang kode untuk mengambil data dari server.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-num">4</div>
+                                <div class="step-content">
+                                    <h5>Setelah POST berhasil, server memberi id baru, tetapi resep tidak muncul saat daftar dimuat ulang. Jelaskan penyebabnya, dan bagaimana aplikasi dengan server sungguhan biasanya menampilkan 
+                                        data yang baru ditambahkan.
+                                    </h5>
+                                    <p>Karena DummyJSON hanya memberikan respons seolah-olah resep berhasil ditambahkan, tetapi sebenarnya data tersebut tidak disimpan secara permanen. Pada server sungguhan, resep yang berhasil ditambahkan akan 
+                                        disimpan ke database sehingga bisa muncul kembali ketika daftar resep dimuat ulang.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-num">5</div>
+                                <div class="step-content">
+                                    <h5>Di AddRecipePage terdapat <code>if (!mounted) return;</code> setelah <code>await</code>. Jelaskan skenario yang dicegah oleh baris tersebut.
+                                    </h5>
+                                    <p>Kode tersebut digunakan untuk memeriksa apakah halaman masih aktif atau sudah ditinggalkan oleh pengguna. Jika pengguna sudah pindah halaman sebelum 
+                                        proses mengambil data selesai, kode akan dihentikan agar aplikasi tidak mencoba mengubah tampilan halaman yang sudah tidak aktif.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- F. Latihan -->
+                    <div class="laprak-card" id="latihan">
+                        <div class="card-header-custom">
+                            <div class="section-letter">F</div>
+                            <h3>Latihan</h3>
+                        </div>
+
+                        <div class="card-body-custom step-content">
+
+                            <div class="step-item">
+                                <div class="step-num">1</div>
+                                <div class="step-content">
+                                    <h5>Latihan 1</h5>
+                                    <p>Menambahkan fitur pencarian resep pada aplikasi ResepKu menggunakan REST API DummyJSON. Pengguna dapat memasukkan kata kunci melalui TextField
+                                        pada AppBar halaman pencarian, kemudian hasil pencarian ditampilkan menggunakan FutureBuilder. Fitur ini juga dilengkapi dengan indikator loading,
+                                        penanganan error, dan pesan khusus apabila resep tidak ditemukan.
+                                    </p>
+                                    <table class="laprak-table">
+                                        <thead>
+                                            <tr><th>File Program</th><th>Dokumentasi Kode Program</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><code>recipe_service.dart</code></td>
+                                                <td><img src="../images/gambar250.png" class="laprak-img" alt="recipe_service.dart"></td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>search_page.dart</code></td>
+                                                <td><img src="../images/gambar251.png" class="laprak-img" alt="search_page.dart"></td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>home_page.dart</code></td>
+                                                <td><img src="../images/gambar252.png" class="laprak-img" alt="home_page.dart"></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <p>Berikut merupakan hasil implementasi fitur pencarian resep pada aplikasi Resepku. Pengguna dapat memasukkan kata kunci untuk mencari resep, kemudian aplikasi
+                                        menampilkan daftar resep yang sesuai dengan pencarian.
+                                    </p>
+                                    <div class="row g-3 mb-2">
+                                        <div class="col-md-6">
+                                            <img src="../images/gambar253.png" class="laprak-img" alt="Aplikasi Menampilkan Daftar Resep yang Sesuai dengan Pencarian.">
+                                            <p class="text-center">Aplikasi menampilkan daftar resep yang sesuai dengan pencarian.</p>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <img src="../images/gambar254.png" class="laprak-img" alt="Pesan Khusus Ketika Resep Tidak Ditemukan.">
+                                            <p class="text-center">Pesan khusus ketika resep tidak ditemukan.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="step-item">
+                                <div class="step-num">2</div>
+                                <div class="step-content">
+                                    <h5>Latihan 2</h5>
+                                    <p>Menambahkan fitur mengubah dan menghapus resep pada halaman detail aplikasi ResepKu. Pengguna dapat mengubah nama resep melalui AlertDialog yang berisi 
+                                        TextField dan menghapus resep melalui dialog konfirmasi. Kedua fitur menggunakan request PUT dan DELETE melalui RecipeService serta menampilkan hasil operasi 
+                                        melalui SnackBar.
+                                    <table class="laprak-table">
+                                        <thead>
+                                            <tr><th>File Program</th><th>Dokumentasi Kode Program</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><code>recipe_service.dart</code></td>
+                                                <td><img src="../images/gambar255.png" class="laprak-img" alt="recipe_service.dart"></td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>detail_page.dart</code></td>
+                                                <td><img src="../images/gambar256.png" class="laprak-img" alt="detail_page.dart"></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <p>Berikut merupakan hasil implementasi fitur pengubahan dan penghapusan resep pada aplikasi ResepKu. Pengguna dapat memilih menu melalui tombol titik tiga pada halaman 
+                                        detail untuk mengubah nama resep atau menghapus resep melalui konfirmasi.
+                                    </p>
+                                    <div class="row g-3 mb-2">
+                                        <div class="col-md-6">
+                                            <img src="../images/gambar257.png" class="laprak-img" alt="Dialog konfirmasi ketika menghapus resep.">
+                                            <p class="text-center">Dialog konfirmasi ketika menghapus resep.</p>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <img src="../images/gambar258.png" class="laprak-img" alt="Dialog konfirmasi ketika mengubah nama resep.">
+                                            <p class="text-center">Dialog konfirmasi ketika mengubah nama resep.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-num">3</div>
+                                <div class="step-content">
+                                    <h5>Latihan 3</h5>
+                                    <p>Menambahkan pengujian otomatis untuk memastikan model Recipe dan RecipeService bekerja sesuai dengan yang diharapkan. Pengujian dilakukan menggunakan MockClient untuk memberikan
+                                        respons HTTP palsu sehingga proses pengujian tidak membutuhkan koneksi internet. Pengujian mencakup konversi nilai rating, penggunaan nilai bawaan pada field yang tidak tersedia,
+                                        pengambilan daftar resep, dan penanganan error dengan status 404.
+                                    </p>
+                                    <table class="laprak-table">
+                                        <thead>
+                                            <tr><th>File Program</th><th>Dokumentasi Kode Program</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><code>recipe_service_test.dart</code></td>
+                                                <td><img src="../images/gambar259.png" class="laprak-img" alt="recipe_service_test.dart"></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <p>Berikut merupakan hasil pengujian otomatis pada aplikasi ResepKu menggunakan perintah <code>flutter test test/recipe_service_test.dart</code>. Pengujian dilakukan untuk memastikan seluruh fungsi 
+                                        yang diuji memberikan hasil sesuai dengan yang diharapkan.
+                                    </p>
+                                    <img src="../images/gambar260.png" class="laprak-img" alt="Output flutter test yang menyatakan unit test lulus.">
+                                    <p class="text-center">Output flutter test yang menyatakan unit test lulus.</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    
+
+                    <!-- G. Repository Github -->
+                    <div class="laprak-card" id="github">
+                        <div class="card-header-custom">
+                            <div class="section-letter">G</div>
+                            <h3>Repository Github</h3>
+                        </div>
+                        <div class="card-body-custom">
+                            <p>Kode project praktikum dapat diakses melalui repository Github berikut.</p>
+                            <a href="https://github.com/amelianiisrina/2411532009_KelasA_AppMob_ResepKu/tree/praktikum-08" class="btn-pink" target="_blank">
+                                <i class="bi bi-github"></i> Buka Github
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="container text-center mt-5">
+                        <a href="../apmob.html" class="btn-pink" target="_blank"><i class="bi bi-arrow-left"></i>BACK</a>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="footer">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-6 mb-4 mb-md-0">
+                            <h5>Niisrina Amelia</h5>
+                            <p>A computer science student who loves trying out new things and exploring creative ideas. Based in Padang, Indonesia.</p>
+                            <p style="font-size:0.82rem;">&copy; 2025 Niisrina Amelia. All rights reserved.</p>
+                        </div>
+
+                        <div class="col-6">
+                            <h5 class="text-center mb-4">Contact</h5>
+                            <div class="row justify-content-center g-3">
+                                <div class="col-3 d-flex justify-content-center contact-icon">
+                                    <a href="https://www.instagram.com/rnliea?igsh=ODRmOW8xZ2VuMGZ5" target="_blank" style="text-decoration: none;">
+                                        <i class="bi bi-instagram" style="font-size: 40px"></i>
+                                    </a>
+                                </div>
+
+                                <div class="col-3 d-flex justify-content-center contact-icon">
+                                    <a href="https://id.linkedin.com/in/niisrina-amelia-41481531b" target="_blank" style="text-decoration: none;">
+                                        <i class="bi bi-linkedin" style="font-size: 40px"></i>
+                                    </a>
+                                </div>
+
+                                <div class="col-3 d-flex justify-content-center contact-icon">
+                                    <a href="mailto:amelianiisrina@gmail.com" style="text-decoration: none;">
+                                        <i class="bi bi-envelope-at" style="font-size: 40px"></i>
+                                    </a>
+                                </div>
+
+                                <div class="col-3 d-flex justify-content-center contact-icon">
+                                    <a href="https://discordapp.com/users/1295724095627067434" style="text-decoration: none;">
+                                        <i class="bi bi-discord" style="font-size: 40px"></i>
+                                    </a>
+                                </div> 
+                            </div>
+                        </div>
+                    </div>  
+                </div>
+            </section>
+</body>
+</html>
+                            
