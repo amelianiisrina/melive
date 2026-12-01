@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Laporan Praktikum 9</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="/CSS/custom.css">
+        <link rel="stylesheet" href="https://melive.ifportofolio.com/CSS/report.css">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <div class="navbar-brand d-flex align-items-center gap-2">
+                <img src="../images/logo.png" alt="logo" width="40" class="me-2">
+                <span>Laporan Praktikum 9</span>
+            </div>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">Home</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../about.html">About</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../portofolio.html">Projects</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../report.html">Report</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+        <header class="laprak-header text-center">
+            <div class="position-relative" style="z-index:1">
+                <div class="hero-badge">Aplikasi Mobile</div>
+                <h1>Laporan Praktikum 9</h1>
+                <p>Local Storage dan Database pada ResepKu</p>
+            </div>
+        </header>
+
+    <!-- Konten Utama -->
+        <section class="content-section">
+            <div class="container">
+                <div class="row g-4">
+
+                <!-- Daftar Isi -->
+                    <div class="col-lg-3 d-none d-lg-block">
+                        <div class="toc-sticky">
+                            <div class="toc-card">
+                                <div class="toc-title"><i class="bi bi-journal-bookmark-fill me-2" style="color:var(--rose-accent)"></i>Daftar Isi</div>
+                                <a class="toc-link" href="#pendahuluan">
+                                    <i class="bi bi-chevron-right"></i>A. Pendahuluan</a>
+                                <a class="toc-link" href="#tujuan">
+                                    <i class="bi bi-chevron-right"></i>B. Tujuan Praktikum</a>
+                                <a class="toc-link" href="#tools">
+                                    <i class="bi bi-chevron-right"></i>C. Alat & Tools</a>
+                                <a class="toc-link" href="#praktikum">
+                                    <i class="bi bi-chevron-right"></i>D. Pelaksanaan Praktikum</a>
+                                <a class="toc-link" href="#analisis">
+                                    <i class="bi bi-chevron-right"></i>E. Pertanyaan Analisis</a>
+                                <a class="toc-link" href="#latihan">
+                                    <i class="bi bi-chevron-right"></i>F. Latihan</a>
+                                <a class="toc-link" href="#github">
+                                    <i class="bi bi-chevron-right"></i>G. Repository Github</a>
+                            </div>
+                        </div>
+                    </div>
+
+                <!-- Materi -->
+                <div class="col-lg-9">
+
+                    <!-- A. Pendahuluan -->
+                    <div class="laprak-card" id="pendahuluan">
+                        <div class="card-header-custom">
+                            <div class="section-letter">A</div>
+                            <h3>Pendahuluan</h3>
+                        </div>
+                        <div class="card-body-custom">
+                            <p>Praktikum ini membahas penerapan penyimpanan data lokal pada pengembangan aplikasi ResepKu menggunakan 
+                                <code>SharedPreferenceAsync</code> dan SQLite dengan library sqflite. Materi meliputi penyimpanan data
+                                sederhana dalam bentuk key-value secara asynchronous menggunakan <code>SharedPreferenceAsync</code>, serta pengelolaan 
+                                data terstruktur menggunakan database SQLite melalui operasi CRUD (Create, Read, Update, Delete). Selain itu, 
+                                praktikum ini membahas penggunaan onCreate untuk membuat tabel ketika databse pertama kali dibuat, serta version 
+                                dan onUpgrade untuk memperbarui struktur database tanpa menghapus data yang sudah tersimpan. Seluruh konsep 
+                                tersebut diterapkan pada aplikasi ResepKu untuk memahami pengelolaan dan penyimpanan data secara lokal pada perangkat 
+                                menggunakan Flutter.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- B. Tujuan -->
+                    <div class="laprak-card" id="tujuan">
+                        <div class="card-header-custom">
+                            <div class="section-letter">B</div>
+                            <h3>Tujuan</h3>
+                        </div>
+                        <div class="card-body-custom">
+                            <div class="row g-3 mb-2">
+                                <div class="col-md-6">
+                                    <div class="tugas-item h-100">
+                                    <h6><i class="bi bi-sliders me-2" style="color:var(--rose-accent)"></i>Penyimpanan Preferensi dengan <code>SharedPreferencesAsync</code></h6>
+                                    <p>Menyimpan dan membaca pengaturan aplikasi, seperti mode gelap dan tampilan grid, menggunakan <code>SharedPreferencesAsync</code>.
+                                    </p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="tugas-item h-100">
+                                    <h6><i class="bi bi-database me-2" style="color:var(--rose-accent)"></i>Pengelolaan Database SQLite</h6>
+                                    <p>Membuat tabel database SQLite untuk menyimpan resep favorit serta menerapkan operasi Create, Read, Update, dan Delete menggunakan sqflite.
+                                    </p>
+                                    </div>
+                                </div>
+                                </div>
+                            <div class="row g-3 mb-2">
+                                <div class="col-md-6">
+                                    <div class="tugas-item h-100">
+                                    <h6><i class="bi bi-arrow-repeat me-2" style="color:var(--rose-accent)"></i>Operasi Update dan Migrasi Database</h6>
+                                    <p>Menambahkan fitur pembaruan catatan pribadi pada resep favorit serta menerapkan migrasi struktur tabel dari versi 1 ke versi 2 tanpa
+                                        menghapus data.
+                                    </p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="tugas-item h-100">
+                                    <h6><i class="bi bi-pc-display me-2" style="color:var(--rose-accent)"></i>Pengujian Penyimpanan Data Lokal</h6>
+                                    <p>Menguji fungsi penyimpanan data tanpa emulator menggunakan <code>SharedPreferenceAsync</code> dalam memori dan 
+                                        <code>sqflite_common_ffi</code>.
+                                    </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- C. Tools -->
+                    <div class="laprak-card" id="tools">
+                        <div class="card-header-custom">
+                            <div class="section-letter">C</div>
+                            <h3>Alat dan Tools yang Digunakan</h3>
+                        </div>
+                        <div class="card-body-custom">
+                            <div class="pill-list">
+                                <div class="pill"><i class="bi bi-laptop"></i>Laptop</div>
+                                <div class="pill"><i class="bi bi-code-square"></i>Flutter SDK</div>
+                                <div class="pill"><i class="bi bi-code-slash"></i>VS Code</div>
+                                <div class="pill"><i class="bi bi-braces"></i>Dart</div>
+                                <div class="pill"><i class="bi bi-box-seam"></i>Package Provider</div>
+                                <div class="pill"><i class="bi bi-git"></i>GIT</div>
+                                <div class="pill"><i class="bi bi-google"></i>Google Chrome</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- D. Pelaksanaan Praktikum -->
+                    <div class="laprak-card" id="praktikum">
+                        <div class="card-header-custom">
+                            <div class="section-letter">D</div>
+                            <h3>Pelaksanaan Praktikum</h3>
+                        </div>
+                        <div class="card-body-custom step-content">
+                            <div class="step-item">
+                                <div class="step-num">1</div>
+                                <div class="step-content">
+                                    <h5>Checkpoint 1 (Bagian A)</h5>
+                                    <p>Halaman Pengaturan, dan Home dalam mode gelap dengan tampilan grid setelah aplikasi dibuka ulang.</p>
+                                    <div class="row g-4">
+                                        <div class="col-md-6">
+                                            <img src="../images/gambar261.png" class="laprak-img" alt="Halaman pengaturan.">
+                                            <p class="text-center">Halaman pengaturan.</p>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <img src="../images/gambar262.png" class="laprak-img" alt="Home dalam mode gelap dan tampilan grid setelah dibuka ulang.">
+                                            <p class="text-center">Home dalam mode gelap dan tampilan grid setelah dibuka ulang.</p>
+                                        </div>
+                                    </div>                                  
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-num">2</div>
+                                <div class="step-content">
+                                    <h5>Checkpoint 2 (Bagian B)</h5>
+                                    <p>Home setelah aplikasi dibuka ulang (ikon hati dan badge masih ada) dan halaman favorit.</p>
+                                    <div class="row g-4">
+                                        <div class="col-md-6">
+                                            <img src="../images/gambar263.png" class="laprak-img" alt="Home setelah aplikasi dibuka ulang.">
+                                            <p class="text-center">Home setelah aplikasi dibuka ulang.</p>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <img src="../images/gambar264.png" class="laprak-img" alt="Halaman favorit.">
+                                            <p class="text-center">Halaman favorit.</p>
+                                        </div>
+                                    </div>      
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-num">3</div>
+                                <div class="step-content">
+                                    <h5>Checkpoint 3 (Bagian C)</h5>
+                                    <p>Halaman Favorit setelah migrasi (favorit lama masih ada), dialog catatan, dan halaman Favorit berisi catatan 
+                                        setelah aplikasi dibuka ulang.
+                                    </p>
+                                    <div class="row g-4">
+                                        <div class="col-md-4">
+                                            <img src="../images/gambar265.png" class="laprak-img" alt="Halaman Favorit setelah migrasi.">
+                                            <p class="text-center">Home setelah aplikasi dibuka ulang.</p>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <img src="../images/gambar266.png" class="laprak-img" alt="Dialog catatan.">
+                                            <p class="text-center">Dialog catatan.</p>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <img src="../images/gambar267.png" class="laprak-img" alt="Halaman Favorit berisi catatan setelah aplikasi dibuka ulang.">
+                                            <p class="text-center">Halaman Favorit berisi catatan setelah aplikasi dibuka ulang.</p>
+                                        </div>
+                                    </div>   
+                                </div>
+                            </div>  
+                            <div class="step-item">
+                                <div class="step-num">4</div>
+                                <div class="step-content">
+                                    <h5>Uji Skenario (Bagian D)</h5>
+                                    <p>Uji Skenario</p>
+                                        <table class="laprak-table">
+                                            <thead>
+                                                <tr><th>Skenario</th><th>Hasil yang Diharapkan</th><th>Kesesuaian</th></tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>Aktifkan mode gelap, dan buka aplikasi</td>
+                                                    <td>Aplikasi langsung tampil gelap, tanpa berkedip terang</td>
+                                                    <td><img src="../images/gambar268.png" class="laprak-img" alt="Skenario 1"></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Tekan tombol grid di AppBar, tutup dan buka aplikasi</td>
+                                                    <td>Tampilan grid tetap aktif</td>
+                                                    <td><img src="../images/gambar268.png" class="laprak-img" alt="Skenario 2"></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Tandai dua resep, tutup dan buka aplikasi</td>
+                                                    <td>Ikon hati dan badge tetap</td>
+                                                    <td><img src="../images/gambar269.png" class="laprak-img" alt="Skenario 3"></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Tulis catatan pada satu favorit, tutup dan buka aplikasi</td>
+                                                    <td>Catatan tetap ada</td>  
+                                                    <td><img src="../images/gambar270.png" class="laprak-img" alt="Skenario 4"></td>                                    
+                                                </tr>
+                                                <tr>
+                                                    <td>Buka detail resep dari halaman Favorit</td>
+                                                    <td>Bahan dan langkah memasak tampil lengkap</td>
+                                                    <td><img src="../images/gambar271.png" class="laprak-img" alt="Skenario 5"></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Hapus favorit dari halaman detail</td>
+                                                    <td>Hilang juga dari halaman favorit dan badge berkurang</td>
+                                                    <td>
+                                                        <div class="row g-3 mb-2">
+                                                            <div class="col-md-6">
+                                                                <img src="../images/gambar272.png" class="laprak-img" alt="Skenario 6.">
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <img src="../images/gambar273.png" class="laprak-img" alt="Pesan Khusus Ketika Resep Tidak Ditemukan.">
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                <tr>
+                                                    <td>Mode pesawat, lalu buka halaman Favorit</td>
+                                                    <td>Favorit tetap tampil (data lokal, tidak butuh internet)</td>
+                                                    <td><img src="../images/gambar274.png" class="laprak-img" alt="Skenario 7"></td>
+                                                </tr>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                </div>
+                            </div>   
+                        </div>
+                    </div>
+                    
+                    <!-- E. Pertanyaan Analisis -->
+                    <div class="laprak-card" id="analisis">
+                        <div class="card-header-custom">
+                            <div class="section-letter">E</div>
+                            <h3>Pertanyaan Analisis</h3>
+                        </div>
+
+                        <div class="card-body-custom step-content">
+
+                            <div class="step-item">
+                                <div class="step-num">1</div>
+                                <div class="step-content">
+                                    <h5>Pengaturan disimpan dengan <code>SharedPreferenceAsync</code>, sedangkan favorit dengan SQLite. 
+                                        Jelaskan alasan pemilihan masing-masing.
+                                    </h5>
+                                    <p><code>SharedPreferenceAsync</code> digunakan untuk menyimpan pengaturan sederhana seperti mode gelap dan 
+                                        tampilan grid karena datanya hanya berupa nilai kecil (true/false). Sedangkan SQLite digunakan untuk menyimpan
+                                        data favorit karena datanya lebih kompleks, seperti informasi resep dan catatan pribadi. SQLite juga memudahkan
+                                        pengelolaan data dengan operasi tambah, baca, ubah, dan hapus.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-num">2</div>
+                                <div class="step-content">
+                                    <h5>Di <code>SettingsProvider.setGrid</code>,  <code>notifyListeners</code> dipanggil sebelum <code>await setBool</code>.
+                                         Apa kelebihan urutan ini, dan apa risikonya jika penulisan ke penyimpanan gagal?
+                                    </h5>
+                                    <p>Kelebihannya adalah tampilan aplikasi langsung berubah ketika pengguna mengubah pengaturan, tanpa harus menunggu proses penyimpanan 
+                                        selesai. Namun, jika penyimpanan gagal, tampilan aplikasi bisa menunjukkan pengaturan yang sebenarnya belum berhasil disimpan. 
+                                        Akibatnya, saat aplikasi dibuka kembali, pengaturan tersebut mungkin tidak tersimpan.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-num">3</div>
+                                <div class="step-content">
+                                    <h5>Pada Bagian C, apa yang terjadi jika kolom note hanya ditambahkan di onCreate tanpa menaikkan _version? Mengapa tidak cukup 
+                                        meminta pengguna meng-uninstall aplikasi?
+                                    </h5>
+                                    <p>Jika kolom <code>note</code> hanya ditambahkan di <code>onCreate</code> tanpa menaikkan <code>_version</code>, database milik pengguna 
+                                        lama tidak akan menjalankan pembaruan struktur tabel. Akibatnya, saat aplikasi mencoba menyimpan atau membaca catatan, bisa terjadi error 
+                                        karena kolom <code>note</code> belum tersedia. Meminta pengguna uninstall bukan solusi yang baik karena data lokal seperti favorit bisa ikut terhapus.
+                                        Karena itu, diperlukan migrasi database agar struktur tabel diperbarui tanpa menghilangkan data lama.
+
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-num">4</div>
+                                <div class="step-content">
+                                    <h5><code>FavoriteProvider</code> menerima <code>FavoriteStore</code>, bukan <code>FavoriteDatabase</code> secara langsung. 
+                                        Jelaskan keuntungannya dengan mengacu pada widget test di Langkah D.3
+                                    </h5>
+                                    <p><code>FavoriteProvider</code> menerima <code>FavoriteStore</code> agar tidak bergantung langsung pada <code>FavoriteDatabase</code>. Dengan begitu, 
+                                        saat widget test di Langkah D.3, SQLite bisa diganti menggunakan <code>MemoryFavoriteStore</code> yang menyimpan data sementara di memori. Test jadi 
+                                        lebih mudah dijalankan, lebih cepat, dan tidak membutuhkan database sungguhan, tetapi tetap bisa menguji fitur favorit dan catatan.
+
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-num">5</div>
+                                <div class="step-content">
+                                    <h5>Skenario 7 tetap berjalan dalam mode pesawat. Bagian aplikasi mana yang tetap berfungsi tanpa internet, dan bagian mana 
+                                        yang tidak? Mengapa?
+                                    </h5>
+                                    <p>Dalam mode pesawat, fitur favorit tetap berfungsi karena data resep favorit dan catatan disimpan secara lokal menggunakan SQLite. Pengguna masih bisa 
+                                        membuka halaman favorit, melihat resep, dan membaca catatan tanpa internet. Namun, fitur yang membutuhkan API DummyJSON, seperti mengambil daftar resep 
+                                        dari server atau mencari resep baru, tidak dapat berjalan karena membutuhkan koneksi internet.
+                                        
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- F. Latihan -->
+                    <div class="laprak-card" id="latihan">
+                        <div class="card-header-custom">
+                            <div class="section-letter">F</div>
+                            <h3>Latihan</h3>
+                        </div>
+
+                        <div class="card-body-custom step-content">
+
+                            <div class="step-item">
+                                <div class="step-num">1</div>
+                                <div class="step-content">
+                                    <h5>Latihan 1</h5>
+                                    <p>Menambahkan fitur pengurutan pada halaman Favorit menggunakan <code>PopupMenuButton</code>. Pengguna dapat memilih 
+                                        urutan "<strong>Terbaru disimpan</strong>" atau "<strong>Nama A-Z</strong>" untuk mengatur susunan resep favorit. 
+                                        Pilihan urutan tetap disimpan menggunakan <code>SharedPreferencesAsync</code> melalui <code>SetinggsProvider</code>, 
+                                        sehingga pengaturan tetap diingat meskipun aplikasi ditutup dan dibuka kembali.
+                                    </p>
+                                    <table class="laprak-table">
+                                        <thead>
+                                            <tr><th>File Program</th><th>Dokumentasi Kode Program</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><code>settings_page.dart</code></td>
+                                                <td><img src="../images/gambar275.png" class="laprak-img" alt="settings_page.dart"></td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>favorite_page.dart</code></td>
+                                                <td><img src="../images/gambar276.png" class="laprak-img" alt="favorite_page.dart"></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <p>Berikut merupakan hasil implementasi fitur pengurutan pada aplikasi ResepKu. Pengguna dapat memilih metode pengurutan melalui 
+                                        ikon sort pada halaman Favorit. Daftar resep akan otomatis menyesuaikan urutan berdasarkan pilihan pengguna, baik berdasarkan 
+                                        waktu penyimpanan maupun nama resep secara alfabetis.
+                                    </p>
+                                    <div class="row g-3 mb-2">
+                                        <div class="col-md-6">
+                                            <img src="../images/gambar277.png" class="laprak-img" alt="Tampilan halaman Favorit dengan urutan Terakhir Disimpan.">
+                                            <p class="text-center">Tampilan halaman Favorit dengan urutan "<strong>Terakhir Disimpan</strong>".</p>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <img src="../images/gambar278.png" class="laprak-img" alt="Tampilan halaman Favorit setelah aplikasi dibuka ulang dengan urutan Nama A-Z.">
+                                            <p class="text-center">Tampilan halaman Favorit setelah aplikasi dibuka ulang dengan urutan "<strong>Nama A-Z</strong>".</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="step-item">
+                                <div class="step-num">2</div>
+                                <div class="step-content">
+                                    <h5>Latihan 2</h5>
+                                    <p>Memperbaiki tampilan halaman Favorit menggunakan <code>ListView.separated</code> untuk menampilkan daftar resep 
+                                        dengan pemisah antar item. Setiap resep dilengkapi thumbnail menggunakan <code>RecipeImage</code> dan dapat dihapus 
+                                        dengan menggeser item ke kiri menggunakan <code>Dismissible</code>. Setelah resep dihapus, aplikasi menampilkan 
+                                        <code>SnackBar</code> berisi nama resep yang dihapus.
+                                    <table class="laprak-table">
+                                        <thead>
+                                            <tr><th>File Program</th><th>Dokumentasi Kode Program</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><code>favorite_database.dart</code>: Menghapus seluruh data SQLite</td>
+                                                <td><img src="../images/gambar279.png" class="laprak-img" alt="favorite_database.dart"></td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>favorite_provider.dart</code>: Memperbarui daftar favorit</td>
+                                                <td><img src="../images/gambar280.png" class="laprak-img" alt="favorite_provider.dart"></td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>settings_page.dart</code>: Dialog konfirmasi</td>
+                                                <td><img src="../images/gambar281.png" class="laprak-img" alt="settings_page.dart"></td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>settings_page.dart</code>: Menu hapus semua favorit</td>
+                                                <td><img src="../images/gambar282.png" class="laprak-img" alt="settings_page.dart"></td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>fakes.dart</code>: Penyesuaian penyimpanan untuk pengujian</td>
+                                                <td><img src="../images/gambar283.png" class="laprak-img" alt="fakes.dart"></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <p>Berikut merupakan hasil implementasi fitur penghapusan seluruh resep favorit pada aplikasi ResepKu. Pada halaman Pengaturan, pengguna dapat
+                                        melihat jumlah resep yang tersimpan dan memilih menu Hapus Semua Favorit. Aplikasi menampilkan dialog konfirmasi sebelum melakukan penghapusan. 
+                                        Setelah pengguna menyetujui, seluruh resep favorit berhasil dihapus dan aplikasi menampilkan notifikasi bahwa proses penghapusan telah selesai.
+                                    </p>
+                                    <div class="row g-3 mb-2">
+                                        <div class="col-md-4">
+                                            <img src="../images/gambar284.png" class="laprak-img" alt="Menu Hapus Semua Favorit beserta jumlah resep yang tersimpan.">
+                                            <p class="text-center">Menu Hapus Semua Favorit beserta jumlah resep yang tersimpan.</p>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <img src="../images/gambar285.png" class="laprak-img" alt="Dialog yang muncul ketika menu Hapus Semua Favorit ditekan.">
+                                            <p class="text-center">Dialog yang muncul ketika menu Hapus Semua Favorit ditekan.</p>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <img src="../images/gambar286.png" class="laprak-img" alt="Tampilan SnackBar setelah penghapusan dan jumlah favorit yang berubah menjadi 0.">
+                                            <p class="text-center">Tampilan SnackBar setelah penghapusan dan jumlah favorit yang berubah menjadi 0.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="step-item">
+                                <div class="step-num">3</div>
+                                <div class="step-content">
+                                    <h5>Latihan 3</h5>
+                                    <p>Menambahkan fitur penghitung jumlah resep yang telah dimasak pada halaman Favorit dengan melakukan migrasi database dari versi 2 ke versi 3. 
+                                        Migrasi dilakukan dengan menambahkan kolom <code>cooked_count</code> pada tabel favorites dengan nilai awal 0. Selain itu, ditambahkan fungsi <code>incrementCooked()</code> 
+                                        untuk menambah jumlah resep yang telah dimasak setiap kali pengguna menekan tombol "Sudah dimasak". Data jumlah resep yang telah dimasak disimpan ke 
+                                        dalam SQLite sehingga tetap tersedia ketika aplikasi dibuka kembali.
+                                    </p>
+                                    <table class="laprak-table">
+                                        <thead>
+                                            <tr><th>File Program</th><th>Dokumentasi Kode Program</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><code>favorite_database.dart</code>: Peningkatan versi database menjadi 3 dan penambahan kolom <code>cooked_count</code>
+                                                     melalui migrasi onUpgrade serta onCreate.
+                                                </td>
+                                                <td><img src="../images/gambar287.png" class="laprak-img" alt="favorite_database.dart"></td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>favorite_database.dart</code>: Fungsi <code>incrementCooked()</code> untuk menambah jumlah resep yang telah dimasak.</td>
+                                                <td><img src="../images/gambar288.png" class="laprak-img" alt="favorite_database.dart"></td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>favorite.dart</code>: Penambahan atribut <code>cookedCount</code> serta penyesuaian proses penyimpanan dan pembacaan data.</td>
+                                                <td><img src="../images/gambar289.png" class="laprak-img" alt="favorite.dart"></td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>favorite_provider.dart</code>: Mengelola penambahan jumlah resep yang telah dimasak.</td>
+                                                <td><img src="../images/gambar290.png" class="laprak-img" alt="favorite_provider.dart"></td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>favorite_page.dart</code>: Menampilkan jumlah resep yang telah dimasak dan tombol "Sudah dimasak".</td>
+                                                <td><img src="../images/gambar291.png" class="laprak-img" alt="favorite_page.dart"></td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>favorite_database_test.dart</code>: Pengujian fungsi <code>incrementalCooked()</code> dan migrasi database versi 2 ke versi 3.</td>
+                                                <td><img src="../images/gambar292.png" class="laprak-img" alt="favorite_database_test.dart"></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <p>Berikut merupakan hasil implementasi fitur penghitung jumlah resep yang telah dimasak pada aplikasi ResepKu. Pada halaman Favorit, setiap resep menampilkan
+                                        jumlah berapa kali resep tersebut telah dimasak serta tombol "Sudah dimasak". Setiap kali tombol ditekan, jumlah masakan bertambah satu dan perubahan tersimpan 
+                                        pada database. Fitur ini juga mendukung migrasi database versi 2 ke versi 3 tanpa menghilangkan data favorit yang telah tersimpan sebelumnya.
+                                    </p>
+                                    <div class="row g-3 mb-2">
+                                        <div class="col-md-6">
+                                            <img src="../images/gambar293.png" class="laprak-img" alt="Tampilan halaman Favorit sebelum tombol ditekan (Dimasak 0 kali).">
+                                            <p class="text-center">Tampilan halaman Favorit sebelum tombol ditekan (Dimasak 0 kali).</p>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <img src="../images/gambar294.png" class="laprak-img" alt="Tampilan halaman Favorit setelah tombol ditekan (jumlah bertambah).">
+                                            <p class="text-center">Tampilan halaman Favorit setelah tombol ditekan (jumlah bertambah).</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    
+
+                    <!-- G. Repository Github -->
+                    <div class="laprak-card" id="github">
+                        <div class="card-header-custom">
+                            <div class="section-letter">G</div>
+                            <h3>Repository Github</h3>
+                        </div>
+                        <div class="card-body-custom">
+                            <p>Kode project praktikum dapat diakses melalui repository Github berikut.</p>
+                            <a href="https://github.com/amelianiisrina/2411532009_KelasA_AppMob_ResepKu/tree/praktikum-09" class="btn-pink" target="_blank">
+                                <i class="bi bi-github"></i> Buka Github
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="container text-center mt-5">
+                        <a href="../apmob.html" class="btn-pink" target="_blank"><i class="bi bi-arrow-left"></i>BACK</a>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="footer">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-6 mb-4 mb-md-0">
+                            <h5>Niisrina Amelia</h5>
+                            <p>A computer science student who loves trying out new things and exploring creative ideas. Based in Padang, Indonesia.</p>
+                            <p style="font-size:0.82rem;">&copy; 2025 Niisrina Amelia. All rights reserved.</p>
+                        </div>
+
+                        <div class="col-6">
+                            <h5 class="text-center mb-4">Contact</h5>
+                            <div class="row justify-content-center g-3">
+                                <div class="col-3 d-flex justify-content-center contact-icon">
+                                    <a href="https://www.instagram.com/rnliea?igsh=ODRmOW8xZ2VuMGZ5" target="_blank" style="text-decoration: none;">
+                                        <i class="bi bi-instagram" style="font-size: 40px"></i>
+                                    </a>
+                                </div>
+
+                                <div class="col-3 d-flex justify-content-center contact-icon">
+                                    <a href="https://id.linkedin.com/in/niisrina-amelia-41481531b" target="_blank" style="text-decoration: none;">
+                                        <i class="bi bi-linkedin" style="font-size: 40px"></i>
+                                    </a>
+                                </div>
+
+                                <div class="col-3 d-flex justify-content-center contact-icon">
+                                    <a href="mailto:amelianiisrina@gmail.com" style="text-decoration: none;">
+                                        <i class="bi bi-envelope-at" style="font-size: 40px"></i>
+                                    </a>
+                                </div>
+
+                                <div class="col-3 d-flex justify-content-center contact-icon">
+                                    <a href="https://discordapp.com/users/1295724095627067434" style="text-decoration: none;">
+                                        <i class="bi bi-discord" style="font-size: 40px"></i>
+                                    </a>
+                                </div> 
+                            </div>
+                        </div>
+                    </div>  
+                </div>
+            </section>
+</body>
+</html>
+                            
