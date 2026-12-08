@@ -6,284 +6,359 @@
         <title>Laporan Praktikum 1</title>
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
         <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-        <link rel="stylesheet" href="/CSS/custom.css">
-        <link rel="stylesheet" href="/CSS/report.css">
-        <link rel="stylesheet" href="https://melive.ifportofolio.com/CSS/report.css">
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="../CSS/custom.css">
+        <link rel="stylesheet" href="../CSS/report.css">
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-        <style>
-            .card {
-                border-radius: 0;
-                box-shadow: none;
-                border: 1px solid #ddd;
-            }
-
-            code {
-                background-color: #f8f9fa;
-                padding: 2px 8px;
-                border-radius: 6px;
-                font-family: 'Courier New', Courier, monospace;
-                font-size: 0.9em;
-                color: #fb6f92;
-                display: inline-block;
-            }
-
-            .laprak {
-                max-width: 100%;
-                height: auto;
-                border-radius: 8px;
-                margin-bottom: 16px;
-                display: block;
-            }
-
-            h3 {
-                font-size: 28px;
-                font-family: 'Times New Roman';
-                font-weight: bold;
-            }
-
-            .btn-pink {
-                background-color: #f7a0b8;
-                color: white;
-                border: none;
-            }
-
-            .btn-pink:hover {
-                background-color: #ea7ea3;
-                color: white;
-            }
-            
-        </style>
     </head>
 
     <body>
-            <!-- Navbar -->
-            <nav class="navbar navbar-expand-lg navbar-light sticky-top">
-                <div class="container">
-                    <div class="navbar-brand d-flex align-items-center gap-2">
-                        <img src="../images/logo.png" alt="logo" width="40" class="me-2">
-                        <span>Laporan Praktikum 1</span>
-                    </div>
-                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
-                        <span class="navbar-toggler-icon"></span>
-                    </button>
-                    <div class="collapse navbar-collapse" id="navMenu">
-                        <ul class="navbar-nav ms-auto">
-                            <li class="nav-item">
-                                <a class="nav-link" href="../index.html">Home</a></li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="../about.html">About</a></li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="../portofolio.html">Projects</a></li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="../report.html">Report</a></li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="../contact.html">Contact</a></li>
-                        </ul>
-                    </div>
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+            <div class="container">
+                <div class="navbar-brand d-flex align-items-center gap-2">
+                    <img src="../images/logo.png" alt="logo" width="40" class="me-2">
+                    <span>Laporan Praktikum 1</span>
                 </div>
-            </nav>
-
-            <!-- Header -->
-            <header class="laprak-header text-center">
-                <div class="position-relative" style="z-index:1">
-                    <div class="hero-badge">Pemrograman Web</div>
-                    <h1>Laporan Praktikum 1</h1>
-                    <p>Konfigurasi Laravel</p>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navMenu">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="../index.html">Home</a></li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="../about.html">About</a></li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="../portofolio.html">Projects</a></li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="../report.html">Report</a></li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="../contact.html">Contact</a></li>
+                    </ul>
                 </div>
-            </header>
+            </div>
+        </nav>
 
-            <section class="content-section">
-                <div class="container">
-                    <div class="row justify-content-center">
+        <!-- Header -->
+        <header class="laprak-header text-center">
+            <div class="position-relative" style="z-index:1">
+                <div class="hero-badge">Pemrograman Web</div>
+                <h1>Laporan Praktikum 1</h1>
+                <p>Konfigurasi Laravel</p>
+            </div>
+        </header>
 
-                        <div class="col-1"></div>
+        <!-- Konten Utama -->
+        <section class="content-section">
+            <div class="container">
+                <div class="row g-4">
 
-                        <div class="col-10">
-                            <section id="content" class="py-4">
-                                <div id="pendahuluan" class="card mb-4">
-                                    <div class="card-body">
-                                        <h3>A. Pendahuluan</h3>
-                                        <p>Laravel adalah salah satu framework PHP yang populer dan digunakan untuk mempermudah
-                                            proses pengembangan aplikasi berbasis web. Framework ini menyediakan berbagai fitur
-                                            seperti routing yang membantu pengembang dalam membangun aplikasi secara lebih
-                                            terstruktur, efisien, dan aman.
-                                        </p>
-                                        <p>Pada praktikum ini, dilakukan proses konfigurasi awal Laravel sebagai langkah awal
-                                            dalam pengembangan website lebih lanjut. Konfigurasi ini meliputi instalasi Laravel,
-                                            pembuatan project pada direktori lokal, dan menjalankan server lokal.
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <div id="tujuan" class="card mb-4">
-                                    <div class="card-body">
-                                        <h3>B. Tujuan</h3>
-                                        <ul>
-                                            <li>Mampu melakukan instalasi Laravel</li>
-                                            <li>Mampu membuat project baru Laravel</li>
-                                            <li>Mampu memahami struktur dasar framework Laravel</li>
-                                            <li>Mampu memahami konsep MVC (Model-View-Controller)</li>
-                                        </ul>
-                                    </div>
-                                </div>
-
-                                <div id="alat" class="card mb-4">
-                                    <div class="card-body">
-                                        <h3>C. Alat dan Tools yang Digunakan</h3>
-                                        <ul>
-                                            <li>Laptop</li>
-                                            <li>VS Code</li>
-                                            <li>Laragon</li>
-                                            <li>Composer, Git, Node JS, dan NPM</li>
-                                            <li>GitHub</li>
-                                        </ul>
-                                    </div>
-                                </div>
-
-                                <div id="langkah" class="card mb-4">
-                                    <div class="card-body">
-                                        <h3>D. Langkah Kerja</h3>
-                                        <p>Pada langkah pengerjaan, dilakukan proses persiapan dan konfigurasi awal Laravel.
-                                        </p>
-                                        <ol>
-                                            <li>Requirement Tools
-                                                <p>Dilakukan pengecekan versi php, Git, Node JS, NPM, dan Composer. Hal ini 
-                                                    perlu dilakukan untuk memastikan bahwa tools sudah sesuai dengan requirement.
-                                                </p>
-                                                <img src="../images/gambar30.png" class="laprak" alt="Requirement Tools">
-                                            </li>
-                                            <li>Membuat Project Laravel
-                                                <p>Setelah melakukan pengecekan, buat project Laravel menggunakan perintah <code>composer 
-                                                    create-project laravel/laravel=^12 PWEB24 --prefer-dist</code> lalu klik enter.
-                                                </p>
-                                                <p>Setelah project berhasil dibuat, akan muncul tampilan seperti berikut ini.</p>
-                                                <img src="../images/gambar31.png" class="laprak" alt="Project Laravel">
-                                            </li>
-                                            <li>Masuk ke Folder Project
-                                                <p>Setelah project berhasil dibuat, buka folder project yang telah dibuat
-                                                    sebelumnya pada aplikasi VS Code.
-                                                </p>
-                                            </li>
-                                            <li>Running Project Laravel
-                                                <p>Jalankan server lokal dengan mengetik perintah <code>php artisan serve</code>. 
-                                                    Jika perintah berhasil, akan muncul alamat server lokal Laravel yaitu <u>http://127.0.0.1:8000</u>. Tampilan laman 
-                                                    awal akan terlihat seperti berikut.
-                                                </p>
-                                                <img src="../images/gambar32.png" class="laprak" alt="Running Project">
-                                            </li>
-                                            <li>Test Routing</li>
-                                                <p>Buka file web.php pada folder routes, lalu tambahkan kode routing seperti berikut.</p>
-                                                <img src="../images/gambar33.png" class="laprak" alt="Routing Awal">
-                                                <p>Pada alamat server lokal Laravel, tambahkan <code>/helo</code> kemudian run. Jika routing berhasil, maka akan muncul
-                                                    tampilan seperti berikut.</p>
-                                                <img src="../images/gambar34.png" class="laprak" alt="Hello World"> 
-                                            </li>
-                                        </ol>
-                                    </div>   
-                                </div>
-
-                                <div id="tantangan" class="card mb-4">
-                                    <div class="card-body">
-                                        <h3>E. Tugas</h3>
-                                        <ol>
-                                            <li>Buat controller dengan nama <code>UserController</code>.
-                                                <p>Pada terminal, ketik perintah <code>php artisan make:controller UserController</code>. Jika berhasil, maka file akan 
-                                                    muncul di path <code>app/Http/Controllers/UserController.php</code>.
-                                                </p>
-                                            </li>
-                                            <li>Buat function dengan nama <code>index</code>.
-                                                <p>Buka file <code>UserController.php</code> lalu buat function seperti berikut ini.</p>
-                                                <img src="../images/gambar35.png" class="laprak" alt="Function Index">
-                                            </li>
-                                            <li>Buat view di dalam folder resources/views dengan nama <code>index</code>.
-                                                <p>Buka folder <code>resources/views</code> kemudian buat folder baru dengan nama <code>user</code>. Di dalam folder, 
-                                                    buat file dengan nama <code>index.blade.php</code>. Isi dengan HTML sederhana seperti berikut.
-                                                </p>
-                                                <img src="../images/gambar36.png" class="laprak" alt="View">
-                                            </li>
-                                            <li>Buat routing/user untuk menampilkan view
-                                                <p>Buka file <code>routes/web.php</code>. Tambahkan kode berikut pada file tersebut.
-                                                </p>
-                                                <img src="../images/gambar37.png" class="laprak" alt="Routing /user">
-                                            </li>
-                                            <li>Jalankan project
-                                                <p>Buka <u>http://127.0.0.1:8000/user</u>. Jika berhasil, akan muncul tampilan seperti berikut.
-                                                </p>
-                                                <img src="../images/gambar38.png" class="laprak" alt="Tampilan HTML">
-                                            </li>
-                                        </ol>
-                                    </div>
-                                </div> 
-
-                                <div id="kesimpulan" class="card mb-4">
-                                    <div class="card-body">
-                                        <h3>F. Kesimpulan</h3>
-                                        <p>Dari praktikum ini, telah dilakukan proses instalasi, konfigurasi environment, serta pembuatan project pada localhost. 
-                                            Selain itu, praktikum ini juga memberikan pemahaman mengenai struktur dasar Laravel dan penerapan konsep MVC melalui
-                                            proses routing, controller, dan view dalam pengembangan aplikasi web.
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <div id="github" class="card mb-4">
-                                    <div class="card-body">
-                                        <h3>G. Repository Github</h3>
-                                        <p>Kode project dapat diakses melalui repository Github berikut.</p>
-                                        <a href="https://github.com/amelianiisrina/melive" class="btn btn-pink">
-                                            <i class="bi bi-github me-2"></i> Buka Github
-                                        </a>
-                                    </div>
-                                </div>
-
-                                <div class="container text-center mt-5">
-                                    <a href="../pweb.html" class="btn-pink" target="_blank"><i class="bi bi-arrow-left"></i>BACK</a>
-                                </div>
-                            </section>
-                        </div>
-                        <div class="col-1"></div>
-                    </div>
-                </div>
-            </section>
-
-            <section id="footer">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-md-6 mb-4 mb-md-0">
-                            <h5>Niisrina Amelia</h5>
-                            <p>A computer science student who loves trying out new things and exploring creative ideas. Based in Padang, Indonesia.</p>
-                            <p style="font-size:0.82rem;">&copy; 2025 Niisrina Amelia. All rights reserved.</p>
-                        </div>
-
-                        <div class="col-6">
-                            <h5 class="text-center mb-4">Contact</h5>
-                            <div class="row justify-content-center g-3">
-                                <div class="col-3 d-flex justify-content-center contact-icon">
-                                    <a href="https://www.instagram.com/rnliea?igsh=ODRmOW8xZ2VuMGZ5" target="_blank" style="text-decoration: none;">
-                                        <i class="bi bi-instagram" style="font-size: 40px"></i>
-                                    </a>
-                                </div>
-
-                                <div class="col-3 d-flex justify-content-center contact-icon">
-                                    <a href="https://id.linkedin.com/in/niisrina-amelia-41481531b" target="_blank" style="text-decoration: none;">
-                                        <i class="bi bi-linkedin" style="font-size: 40px"></i>
-                                    </a>
-                                </div>
-
-                                <div class="col-3 d-flex justify-content-center contact-icon">
-                                    <a href="mailto:amelianiisrina@gmail.com" style="text-decoration: none;">
-                                        <i class="bi bi-envelope-at" style="font-size: 40px"></i>
-                                    </a>
-                                </div>
-
-                                <div class="col-3 d-flex justify-content-center contact-icon">
-                                    <a href="https://discordapp.com/users/1295724095627067434" style="text-decoration: none;">
-                                        <i class="bi bi-discord" style="font-size: 40px"></i>
-                                    </a>
-                                </div> 
+                    <!-- Daftar Isi -->
+                    <div class="col-lg-3 d-none d-lg-block">
+                        <div class="toc-sticky">
+                            <div class="toc-card">
+                                <div class="toc-title"><i class="bi bi-journal-bookmark-fill me-2" style="color:var(--rose-accent)"></i>Daftar Isi</div>
+                                <a class="toc-link" href="#pendahuluan">
+                                    <i class="bi bi-chevron-right"></i>A. Pendahuluan</a>
+                                <a class="toc-link" href="#tujuan">
+                                    <i class="bi bi-chevron-right"></i>B. Tujuan Praktikum</a>
+                                <a class="toc-link" href="#tools">
+                                    <i class="bi bi-chevron-right"></i>C. Alat &amp; Tools</a>
+                                <a class="toc-link" href="#langkah">
+                                    <i class="bi bi-chevron-right"></i>D. Langkah Kerja</a>
+                                <a class="toc-link" href="#tugas">
+                                    <i class="bi bi-chevron-right"></i>E. Tugas</a>
+                                <a class="toc-link" href="#kesimpulan">
+                                    <i class="bi bi-chevron-right"></i>F. Kesimpulan</a>
+                                <a class="toc-link" href="#github">
+                                    <i class="bi bi-chevron-right"></i>G. Repository Github</a>
                             </div>
                         </div>
-                    </div>  
+                    </div>
+
+                    <!-- Materi -->
+                    <div class="col-lg-9">
+
+                        <!-- A. Pendahuluan -->
+                        <div class="laprak-card" id="pendahuluan">
+                            <div class="card-header-custom">
+                                <div class="section-letter">A</div>
+                                <h3>Pendahuluan</h3>
+                            </div>
+                            <div class="card-body-custom">
+                                <p>Laravel adalah salah satu framework PHP yang populer dan digunakan untuk mempermudah
+                                    proses pengembangan aplikasi berbasis web. Framework ini menyediakan berbagai fitur
+                                    seperti routing yang membantu pengembang dalam membangun aplikasi secara lebih
+                                    terstruktur, efisien, dan aman.
+                                </p>
+                                <p>Pada praktikum ini, dilakukan proses konfigurasi awal Laravel sebagai langkah awal
+                                    dalam pengembangan website lebih lanjut. Konfigurasi ini meliputi instalasi Laravel,
+                                    pembuatan project pada direktori lokal, dan menjalankan server lokal.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- B. Tujuan -->
+                        <div class="laprak-card" id="tujuan">
+                            <div class="card-header-custom">
+                                <div class="section-letter">B</div>
+                                <h3>Tujuan</h3>
+                            </div>
+                            <div class="card-body-custom">
+                                <div class="row g-3 mb-2">
+                                    <div class="col-md-6">
+                                        <div class="tugas-item h-100">
+                                            <h6><i class="bi bi-download me-2" style="color:var(--rose-accent)"></i>Instalasi Laravel</h6>
+                                            <p>Mampu melakukan instalasi Laravel beserta seluruh dependensi environment yang dibutuhkan.</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="tugas-item h-100">
+                                            <h6><i class="bi bi-folder-plus me-2" style="color:var(--rose-accent)"></i>Pembuatan Project</h6>
+                                            <p>Mampu membuat project baru Laravel di direktori lokal dan menjalankannya dengan server lokal.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <div class="tugas-item h-100">
+                                            <h6><i class="bi bi-diagram-2 me-2" style="color:var(--rose-accent)"></i>Struktur Framework</h6>
+                                            <p>Mampu memahami struktur dasar direktori serta alur kerja pada framework Laravel.</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="tugas-item h-100">
+                                            <h6><i class="bi bi-layers me-2" style="color:var(--rose-accent)"></i>Konsep MVC</h6>
+                                            <p>Mampu memahami konsep <strong>MVC (Model-View-Controller)</strong> melalui routing, controller, dan view.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- C. Tools -->
+                        <div class="laprak-card" id="tools">
+                            <div class="card-header-custom">
+                                <div class="section-letter">C</div>
+                                <h3>Alat dan Tools yang Digunakan</h3>
+                            </div>
+                            <div class="card-body-custom">
+                                <div class="pill-list">
+                                    <div class="pill"><i class="bi bi-laptop"></i>Laptop</div>
+                                    <div class="pill"><i class="bi bi-code-slash"></i>VS Code</div>
+                                    <div class="pill"><i class="bi bi-server"></i>Laragon</div>
+                                    <div class="pill"><i class="bi bi-puzzle"></i>Composer</div>
+                                    <div class="pill"><i class="bi bi-git"></i>Git</div>
+                                    <div class="pill"><i class="bi bi-cpu"></i>Node JS</div>
+                                    <div class="pill"><i class="bi bi-box"></i>NPM</div>
+                                    <div class="pill"><i class="bi bi-github"></i>GitHub</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- D. Langkah Kerja -->
+                        <div class="laprak-card" id="langkah">
+                            <div class="card-header-custom">
+                                <div class="section-letter">D</div>
+                                <h3>Langkah Kerja</h3>
+                            </div>
+                            <div class="card-body-custom">
+                                <p class="mb-4">Pada langkah pengerjaan, dilakukan proses persiapan dan konfigurasi awal Laravel.</p>
+
+                                <div class="step-item">
+                                    <div class="step-num">1</div>
+                                    <div class="step-content">
+                                        <h5>Requirement Tools</h5>
+                                        <p>Dilakukan pengecekan versi PHP, Git, Node JS, NPM, dan Composer. Hal ini
+                                            perlu dilakukan untuk memastikan bahwa tools sudah sesuai dengan requirement.
+                                        </p>
+                                        <img src="../images/gambar30.png" class="laprak-img" alt="Requirement Tools">
+                                    </div>
+                                </div>
+
+                                <div class="step-item">
+                                    <div class="step-num">2</div>
+                                    <div class="step-content">
+                                        <h5>Membuat Project Laravel</h5>
+                                        <p>Setelah melakukan pengecekan, buat project Laravel menggunakan perintah
+                                            <code>composer create-project laravel/laravel=^12 PWEB24 --prefer-dist</code> lalu klik enter.
+                                        </p>
+                                        <p>Setelah project berhasil dibuat, akan muncul tampilan seperti berikut ini.</p>
+                                        <img src="../images/gambar31.png" class="laprak-img" alt="Project Laravel">
+                                    </div>
+                                </div>
+
+                                <div class="step-item">
+                                    <div class="step-num">3</div>
+                                    <div class="step-content">
+                                        <h5>Masuk ke Folder Project</h5>
+                                        <p>Setelah project berhasil dibuat, buka folder project yang telah dibuat
+                                            sebelumnya pada aplikasi VS Code.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="step-item">
+                                    <div class="step-num">4</div>
+                                    <div class="step-content">
+                                        <h5>Running Project Laravel</h5>
+                                        <p>Jalankan server lokal dengan mengetik perintah <code>php artisan serve</code>.
+                                            Jika perintah berhasil, akan muncul alamat server lokal Laravel yaitu <code>http://127.0.0.1:8000</code>.
+                                            Tampilan laman awal akan terlihat seperti berikut.
+                                        </p>
+                                        <img src="../images/gambar32.png" class="laprak-img" alt="Running Project">
+                                    </div>
+                                </div>
+
+                                <div class="step-item">
+                                    <div class="step-num">5</div>
+                                    <div class="step-content">
+                                        <h5>Test Routing</h5>
+                                        <p>Buka file <code>web.php</code> pada folder <code>routes</code>, lalu tambahkan kode routing seperti berikut.</p>
+                                        <img src="../images/gambar33.png" class="laprak-img" alt="Routing Awal">
+                                        <p>Pada alamat server lokal Laravel, tambahkan <code>/helo</code> kemudian run. Jika routing berhasil, maka akan muncul
+                                            tampilan seperti berikut.
+                                        </p>
+                                        <img src="../images/gambar34.png" class="laprak-img" alt="Hello World">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- E. Tugas -->
+                        <div class="laprak-card" id="tugas">
+                            <div class="card-header-custom">
+                                <div class="section-letter">E</div>
+                                <h3>Tugas</h3>
+                            </div>
+                            <div class="card-body-custom">
+                                <div class="step-item">
+                                    <div class="step-num">1</div>
+                                    <div class="step-content">
+                                        <h5>Buat controller dengan nama <code>UserController</code></h5>
+                                        <p>Pada terminal, ketik perintah <code>php artisan make:controller UserController</code>. Jika berhasil, maka file akan
+                                            muncul di path <code>app/Http/Controllers/UserController.php</code>.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="step-item">
+                                    <div class="step-num">2</div>
+                                    <div class="step-content">
+                                        <h5>Buat function dengan nama <code>index</code></h5>
+                                        <p>Buka file <code>UserController.php</code> lalu buat function seperti berikut ini.</p>
+                                        <img src="../images/gambar35.png" class="laprak-img" alt="Function Index">
+                                    </div>
+                                </div>
+
+                                <div class="step-item">
+                                    <div class="step-num">3</div>
+                                    <div class="step-content">
+                                        <h5>Buat view di dalam folder <code>resources/views</code> dengan nama <code>index</code></h5>
+                                        <p>Buka folder <code>resources/views</code> kemudian buat folder baru dengan nama <code>user</code>. Di dalam folder,
+                                            buat file dengan nama <code>index.blade.php</code>. Isi dengan HTML sederhana seperti berikut.
+                                        </p>
+                                        <img src="../images/gambar36.png" class="laprak-img" alt="View">
+                                    </div>
+                                </div>
+
+                                <div class="step-item">
+                                    <div class="step-num">4</div>
+                                    <div class="step-content">
+                                        <h5>Buat routing <code>/user</code> untuk menampilkan view</h5>
+                                        <p>Buka file <code>routes/web.php</code>. Tambahkan kode berikut pada file tersebut.</p>
+                                        <img src="../images/gambar37.png" class="laprak-img" alt="Routing /user">
+                                    </div>
+                                </div>
+
+                                <div class="step-item">
+                                    <div class="step-num">5</div>
+                                    <div class="step-content">
+                                        <h5>Jalankan project</h5>
+                                        <p>Buka <code>http://127.0.0.1:8000/user</code>. Jika berhasil, akan muncul tampilan seperti berikut.</p>
+                                        <img src="../images/gambar38.png" class="laprak-img" alt="Tampilan HTML">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- F. Kesimpulan -->
+                        <div class="laprak-card" id="kesimpulan">
+                            <div class="card-header-custom">
+                                <div class="section-letter">F</div>
+                                <h3>Kesimpulan</h3>
+                            </div>
+                            <div class="card-body-custom">
+                                <p>Dari praktikum ini, telah dilakukan proses instalasi, konfigurasi environment, serta pembuatan project pada localhost.
+                                    Selain itu, praktikum ini juga memberikan pemahaman mengenai struktur dasar Laravel dan penerapan konsep MVC melalui
+                                    proses routing, controller, dan view dalam pengembangan aplikasi web.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- G. Repository Github -->
+                        <div class="laprak-card" id="github">
+                            <div class="card-header-custom">
+                                <div class="section-letter">G</div>
+                                <h3>Repository Github</h3>
+                            </div>
+                            <div class="card-body-custom">
+                                <p>Kode project dapat diakses melalui repository Github berikut.</p>
+                                <a href="https://github.com/amelianiisrina/melive" class="btn-pink" target="_blank">
+                                    <i class="bi bi-github"></i> Buka Github
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="container text-center mt-5">
+                            <a href="../pweb.html" class="btn-pink"><i class="bi bi-arrow-left"></i>BACK</a>
+                        </div>
+                    </div>
                 </div>
-            </section>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <section id="footer">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6 mb-4 mb-md-0">
+                        <h5>Niisrina Amelia</h5>
+                        <p>A computer science student who loves trying out new things and exploring creative ideas. Based in Padang, Indonesia.</p>
+                        <p style="font-size:0.82rem;">&copy; 2025 Niisrina Amelia. All rights reserved.</p>
+                    </div>
+
+                    <div class="col-6">
+                        <h5 class="text-center mb-4">Contact</h5>
+                        <div class="row justify-content-center g-3">
+                            <div class="col-3 d-flex justify-content-center contact-icon">
+                                <a href="https://www.instagram.com/rnliea?igsh=ODRmOW8xZ2VuMGZ5" target="_blank" style="text-decoration: none;">
+                                    <i class="bi bi-instagram" style="font-size: 40px"></i>
+                                </a>
+                            </div>
+
+                            <div class="col-3 d-flex justify-content-center contact-icon">
+                                <a href="https://id.linkedin.com/in/niisrina-amelia-41481531b" target="_blank" style="text-decoration: none;">
+                                    <i class="bi bi-linkedin" style="font-size: 40px"></i>
+                                </a>
+                            </div>
+
+                            <div class="col-3 d-flex justify-content-center contact-icon">
+                                <a href="mailto:amelianiisrina@gmail.com" style="text-decoration: none;">
+                                    <i class="bi bi-envelope-at" style="font-size: 40px"></i>
+                                </a>
+                            </div>
+
+                            <div class="col-3 d-flex justify-content-center contact-icon">
+                                <a href="https://discordapp.com/users/1295724095627067434" style="text-decoration: none;">
+                                    <i class="bi bi-discord" style="font-size: 40px"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </body>
 </html>

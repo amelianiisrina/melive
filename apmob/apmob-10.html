@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Laporan Praktikum 9</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="/CSS/custom.css">
+        <link rel="stylesheet" href="https://melive.ifportofolio.com/CSS/report.css">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <div class="navbar-brand d-flex align-items-center gap-2">
+                <img src="../images/logo.png" alt="logo" width="40" class="me-2">
+                <span>Laporan Praktikum 10</span>
+            </div>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">Home</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../about.html">About</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../portofolio.html">Projects</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../report.html">Report</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+        <header class="laprak-header text-center">
+            <div class="position-relative" style="z-index:1">
+                <div class="hero-badge">Aplikasi Mobile</div>
+                <h1>Laporan Praktikum 10</h1>
+                <p>Animasi, Firebase Authentication, dan APK Rilis pada ResepKu</p>
+            </div>
+        </header>
+
+    <!-- Konten Utama -->
+        <section class="content-section">
+            <div class="container">
+                <div class="row g-4">
+
+                <!-- Daftar Isi -->
+                    <div class="col-lg-3 d-none d-lg-block">
+                        <div class="toc-sticky">
+                            <div class="toc-card">
+                                <div class="toc-title"><i class="bi bi-journal-bookmark-fill me-2" style="color:var(--rose-accent)"></i>Daftar Isi</div>
+                                <a class="toc-link" href="#pendahuluan">
+                                    <i class="bi bi-chevron-right"></i>A. Pendahuluan</a>
+                                <a class="toc-link" href="#tujuan">
+                                    <i class="bi bi-chevron-right"></i>B. Tujuan Praktikum</a>
+                                <a class="toc-link" href="#tools">
+                                    <i class="bi bi-chevron-right"></i>C. Alat & Tools</a>
+                                <a class="toc-link" href="#praktikum">
+                                    <i class="bi bi-chevron-right"></i>D. Pelaksanaan Praktikum</a>
+                                <a class="toc-link" href="#analisis">
+                                    <i class="bi bi-chevron-right"></i>E. Pertanyaan Analisis</a>
+                                <a class="toc-link" href="#latihan">
+                                    <i class="bi bi-chevron-right"></i>F. Latihan</a>
+                                <a class="toc-link" href="#github">
+                                    <i class="bi bi-chevron-right"></i>G. Repository Github</a>
+                            </div>
+                        </div>
+                    </div>
+
+                <!-- Materi -->
+                <div class="col-lg-9">
+
+                    <!-- A. Pendahuluan -->
+                    <div class="laprak-card" id="pendahuluan">
+                        <div class="card-header-custom">
+                            <div class="section-letter">A</div>
+                            <h3>Pendahuluan</h3>
+                        </div>
+                        <div class="card-body-custom">
+                            <p>Praktikum ini membahas penerapan animasi navigasi dan pengelolaan autentikasi pengguna
+                                pada pengembangan aplikasi ResepKu menggunakan Flutter dan Firebase. Materi meliputi 
+                                penerapan Hero Widget untuk membuat transisi animasi antarhalaman, penggunaan AnimatedSwitcher
+                                untuk menganimasikan pergantian tampilan berdasarkan perubahan kondisi, serta integrasi Firebase
+                                dengan Flutter menggunakan FlutterFire CLI. Selain itu, praktikum ini membahas penerapan pola
+                                AuthService sebagai kontrak autentikasi, penggunaan FirebaseAuthService dan FakeAuthService, serta 
+                                penerapan AuthGate dengan StreamBuilder untuk mengatur tampilan halaman berdasarkan status autentikasi 
+                                pengguna. Praktikum juga mencakup proses pembuatan APK rilis yang ditandatangani menggunakan 
+                                upload keystore serta pengaturan izin INTERNET pada AndroidManifest.xml. Seluruh konsep tersebut
+                                diterapkan pada aplikasi ResepKu untuk memahami penerapan animasi antarmuka, integrasi layanan
+                                autentikasi, dan proses persiapan aplikasi Flutter untuk didistribusikan.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- B. Tujuan -->
+                    <div class="laprak-card" id="tujuan">
+                        <div class="card-header-custom">
+                            <div class="section-letter">B</div>
+                            <h3>Tujuan</h3>
+                        </div>
+                        <div class="card-body-custom">
+                            <div class="row g-3 mb-2">
+                                <div class="col-md-6">
+                                    <div class="tugas-item h-100">
+                                    <h6><i class="bi bi-stars me-2" style="color:var(--rose-accent)"></i>Penerapan Animasi Hero dan AnimatedSwitcher</h6>
+                                    <p>Menerapkan Hero animation untuk menghasilkan transisi elemen visual antarhalaman serta AnimatedSwitcher 
+                                        untuk menganimasikan pergantian tampilan berdasarkan perubahan kondisi pada aplikasi.
+                                    </p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="tugas-item h-100">
+                                    <h6><i class="bi bi-cloud-check me-2" style="color:var(--rose-accent)"></i>Integrasi Firebase dengan Flutter</h6>
+                                    <p>Menghubungkan project Flutter dengan Firebase menggunakan Flutterfire CLI serta melakukan konfigurasi Firebase melalui 
+                                        file <code>firebase_options.dart</code>.
+                                    </p>
+                                    </div>
+                                </div>
+                                </div>
+                            <div class="row g-3 mb-2">
+                                <div class="col-md-6">
+                                    <div class="tugas-item h-100">
+                                    <h6><i class="bi bi-person-lock me-2" style="color:var(--rose-accent)"></i>Implementasi Autentikasi Pengguna</h6>
+                                    <p>Membuat fitur registrasi dan login menggunakan Firebase Authentication dengan metode email dan password. Selain itu, menerapkan
+                                        AuthService sebagai kontrak autentikasi, FirebaseAuthService untuk integrasi Firebase, FakeAuthService untuk pengujian, serta
+                                        AuthGate untuk mengatur tampilan halaman berdasarkan status autentikasi pengguna.
+                                    </p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="tugas-item h-100">
+                                    <h6><i class="bi bi-android2 me-2" style="color:var(--rose-accent)"></i>Pengujian dan Build APK Rilis</h6>
+                                    <p>Menguji alur autentikasi menggunakan FakeAuthService serta membangun APK rilis yang ditandatangani menggunakan upload keystore. Selain itu,
+                                        melakukan konfigurasi ikon aplikasi dan menambahkan izin INTERNET pada AndroidManifest.xml.
+                                    </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- C. Tools -->
+                    <div class="laprak-card" id="tools">
+                        <div class="card-header-custom">
+                            <div class="section-letter">C</div>
+                            <h3>Alat dan Tools yang Digunakan</h3>
+                        </div>
+                        <div class="card-body-custom">
+                            <div class="pill-list">
+                                <div class="pill"><i class="bi bi-laptop"></i>Laptop</div>
+                                <div class="pill"><i class="bi bi-code-square"></i>Flutter SDK</div>
+                                <div class="pill"><i class="bi bi-code-slash"></i>VS Code</div>
+                                <div class="pill"><i class="bi bi-braces"></i>Dart</div>
+                                <div class="pill"><i class="bi bi-box-seam"></i>Package Provider</div>
+                                <div class="pill"><i class="bi bi-git"></i>GIT</div>
+                                <div class="pill"><i class="bi bi-google"></i>Google Chrome</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- D. Pelaksanaan Praktikum -->
+                    <div class="laprak-card" id="praktikum">
+                        <div class="card-header-custom">
+                            <div class="section-letter">D</div>
+                            <h3>Pelaksanaan Praktikum</h3>
+                        </div>
+                        <div class="card-body-custom step-content">
+                            <div class="step-item">
+                                <div class="step-num">1</div>
+                                <div class="step-content">
+                                    <h5>Checkpoint 1 (Bagian A)</h5>
+                                    <p>Tampilan Hero yang sedang "terbang" (menggunakan timeDilation) dan satu screenshot halaman detail.</p>
+                                    <div class="row g-4">
+                                        <div class="col-md-6">
+                                            <img src="../images/gambar295.png" class="laprak-img" alt="Hero yang sedang &quot;terbang&quot;.">
+                                            <p class="text-center">Hero yang sedang "terbang".</p>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <img src="../images/gambar296.png" class="laprak-img" alt="Halaman detail.">
+                                            <p class="text-center">Halaman detail.</p>
+                                        </div>
+                                    </div>                                  
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-num">2</div>
+                                <div class="step-content">
+                                    <h5>Checkpoint 2 (Bagian B)</h5>
+                                    <p>Halaman Masuk dengan pesan error password salah, halaman Pengaturan yang menampilkan email, dan Users yang menampilkan akun.</p>
+                                    <div class="row g-4">
+                                        <div class="col-md-6">
+                                            <img src="../images/gambar297.png" class="laprak-img" alt="Halaman Masuk dengan pesan error password salah.">
+                                            <p class="text-center">Halaman Masuk dengan pesan error password salah.</p>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <img src="../images/gambar298.png" class="laprak-img" alt="Halaman Pengaturan yang menampilkan email.">
+                                            <p class="text-center">Halaman Pengaturan yang menampilkan email.</p>
+                                        </div>
+                                    </div>    
+                                    <div class="row g-4">
+                                        <div class="col-md-12">
+                                            <img src="../images/gambar299.png" class="laprak-img" alt="Firebase Console dan Users yang menampilkan akun.">
+                                            <p class="text-center">Firebase Console dan Users yang menampilkan akun.</p>
+                                        </div>
+                                    </div>  
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-num">3</div>
+                                <div class="step-content">
+                                    <h5>Checkpoint 3 (Bagian C)</h5>
+                                    <p>Launcher HP yang menampilkan ikon ResepKu dan HomePage dari APK rilis.
+                                    </p>
+                                    <div class="row g-4">
+                                        <div class="col-md-6">
+                                            <img src="../images/gambar300.png" class="laprak-img" alt="Layar emulator yang menampilkan ikon ResepKu.">
+                                            <p class="text-center">Layar emulator yang menampilkan ikon ResepKu</p>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <img src="../images/gambar301.png" class="laprak-img" alt="HomePage dari APK rilis.">
+                                            <p class="text-center">HomePage dari APK rilis.</p>
+                                        </div>
+                                    </div>   
+                                </div>
+                            </div>  
+                            <div class="step-item">
+                                <div class="step-num">4</div>
+                                <div class="step-content">
+                                    <h5>Output <code>flutter analyze</code> dan <code>flutter test</code>.</h5>
+                                    <p>Tidak ada error dan semua test berhasil dilewati
+                                    </p>
+                                    <div class="text-center mb-2">
+                                        <img src="../images/gambar325.png" class="laprak-img d-block mx-auto" alt="Output flutter analyze dan flutter test.">
+                                        <p class="text-center">Output flutter analyze dan flutter test.</p>
+                                    </div>
+                                </div>
+                            </div>  
+                            <div class="step-item">
+                                <div class="step-num">5</div>
+                                <div class="step-content">
+                                    <h5>Uji Skenario (Bagian D)</h5>
+                                    <p>Uji Skenario</p>
+                                        <table class="laprak-table">
+                                            <thead>
+                                                <tr><th>Skenario</th><th>Hasil yang Diharapkan</th><th>Kesesuaian</th></tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>Buka aplikasi pertama kali</td>
+                                                    <td>Halaman Masuk tampil</td>
+                                                    <td><img src="../images/gambar302.png" class="laprak-img" alt="Skenario 1"></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Daftar akun baru</td>
+                                                    <td>HomePage tampil; akun muncul di Console</td>
+                                                    <td>
+                                                        <div class="row g-3 mb-2">
+                                                            <div class="col-md-6">
+                                                                <img src="../images/gambar301.png" class="laprak-img" alt="Skenario 2">
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <img src="../images/gambar299.png" class="laprak-img" alt="Skenario 2">
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Tutup lalu buka lagi aplikasi</td>
+                                                    <td>Langsung HomePage (sesi tersimpan)</td>
+                                                    <td><img src="../images/gambar303.png" class="laprak-img" alt="Skenario 3"></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Keluar dari halaman Pengaturan</td>
+                                                    <td>Kembali ke halaman Masuk, tidak ada halaman lain di atasnya</td>  
+                                                    <td><img src="../images/gambar304.png" class="laprak-img" alt="Skenario 4"></td>                                    
+                                                </tr>
+                                                <tr>
+                                                    <td>Masuk dengan password salah</td>
+                                                    <td>Pesan "Email atau password salah."</td>
+                                                    <td><img src="../images/gambar305.png" class="laprak-img" alt="Skenario 5"></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Ketuk resep di list dan grid</td>
+                                                    <td>Foto beranimasi ke halaman detail</td>
+                                                    <td><img src="../images/gambar305.png" class="laprak-img" alt="Skenario 6"></td>
+                                                <tr>
+                                                    <td>Mode pesawat, lalu buka halaman aplikasi</td>
+                                                    <td>Favorit tetap tampil; daftar resep menampilkan error dengan tombol Coba lagi</td>
+                                                    <td>
+                                                        <div class="row g-3 mb-2">
+                                                            <div class="col-md-6">
+                                                                <img src="../images/gambar307.png" class="laprak-img" alt="Skenario 7">
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <img src="../images/gambar308.png" class="laprak-img" alt="Skenario 7">
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                </div>
+                            </div>   
+                        </div>
+                    </div>
+                    
+                    <!-- E. Pertanyaan Analisis -->
+                    <div class="laprak-card" id="analisis">
+                        <div class="card-header-custom">
+                            <div class="section-letter">E</div>
+                            <h3>Pertanyaan Analisis</h3>
+                        </div>
+
+                        <div class="card-body-custom step-content">
+
+                            <div class="step-item">
+                                <div class="step-num">1</div>
+                                <div class="step-content">
+                                    <h5>Mengapa tag Hero memakai id resep, dan apa yang terjadi jika semua foto memakai tag yang sama?
+                                    </h5>
+                                    <p>Tag Hero menggunakan id resep agar setiap foto memiliki tanda pengenal yang berbeda dan Flutter bisa mengetahui 
+                                        foto mana yang harus dianimasikan saat berpindah halaman. Jika semua foto menggunakan tag yang sama, Flutter akan 
+                                        kesulitan membedakan foto satu dengan lainnya sehingga animasi Hero bisa mengalami error.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-num">2</div>
+                                <div class="step-content">
+                                    <h5>AuthGate menyimpan Stream di initState. Hubungkan alasannya dengan Future pada FutureBuilder di Pertemuan 11.
+                                    </h5>
+                                    <p>Stream disimpan di initState agar tidak dibuat berulang kali di setiap kali tampilan aplikasi diperbarui. Hal ini sama
+                                        sama seperti penggunaan Future pada FutureBuilder di Pertemuan 11, yaitu Future sebaiknya dibuat satu kali di initState
+                                        agar proses pengembalian data tidak terus-menerus diulang saat widget melakukan rebuild.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-num">3</div>
+                                <div class="step-content">
+                                    <h5>Firebase mengembalikan invalid-credential, baik ketika email tidak terdaftar maupun ketika password salah. Mengapa perilaku ini 
+                                        lebih aman?
+                                    </h5>
+                                    <p>Hal ini lebih aman karena aplikasi tidak memberi tahu apakah email yang dimasukkan sudah terdaftar atau belum. Jadi, orang lain 
+                                        tidak bisa dengan mudah mengetahui email mana yang memiliki akun di aplikasi tersebut hanya dengan mencoba login.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-num">4</div>
+                                <div class="step-content">
+                                    <h5>Mengapa aplikasi berjalan normal saat flutter run, tetapi APK rilis tanpa izin internet tidak dapat memuat data?
+                                    </h5>
+                                    <p>Karena aplikasi membutuhkan izin INTERNET agar bisa terhubung ke internet dan mengambil data dari Firebase atau server. Saat membuat
+                                        APK rilis, jika izin tersebut tidak ditambahkan ke AndroidManifest.xml utama, aplikasi tidak bisa mengakses internet sehingga 
+                                        data tidak dapat dimuat.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-num">5</div>
+                                <div class="step-content">
+                                    <h5>Favorit masih disimpan di SQLite milik HP. Apa akibatnya jika dua akun bergantian login di HP yang sama, dan bagaimana Cloud 
+                                        Firestore dapat mengatasinya?
+                                    </h5>
+                                    <p>Jika dua akun digunakan secara bergantian di HP yang sama, data favorit keduanya bisa tercampur karena SQLite menyimpan data secara 
+                                        lokal di HP tanpa otomatis memisahkan data berdasarkan akun. Dengan Cloud Firestore, data favorit bisa disimpan berdasarkan UID
+                                        masing-masing pengguna sehingga setiap akun memiliki daftar favorit sendiri dan datanya bisa diakses kembali meskipun login dari 
+                                        perangkat lain.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- F. Latihan -->
+                    <div class="laprak-card" id="latihan">
+                        <div class="card-header-custom">
+                            <div class="section-letter">F</div>
+                            <h3>Latihan</h3>
+                        </div>
+
+                        <div class="card-body-custom step-content">
+
+                            <div class="step-item">
+                                <div class="step-num">1</div>
+                                <div class="step-content">
+                                    <h5>Latihan 1</h5>
+                                    <p>Menambahkan fitur Lupa Password pada halaman Login menggunakan Firebase Authentication. Fitur ini 
+                                        memungkinkan pengguna mengirimkan tautan reset password melalui email dengan memeriksa format email 
+                                        terlebih dahulu. Aplikasi juga menampilkan notifikasi menggunakan SnackBar setelah proses pengiriman 
+                                        dilakukan.
+                                    </p>
+                                    <table class="laprak-table">
+                                        <thead>
+                                            <tr><th>File Program</th><th>Dokumentasi Kode Program</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><code>auth_service.dart</code>: Menambahkan method sendPasswordReset pada kontrak autentikasi</td>
+                                                <td><img src="../images/gambar309.png" class="laprak-img" alt="auth_service.dart"></td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>favorite_page.dart</code>: Implementasi pengiriman email reset password menggunakan Firebase Authentication</td>
+                                                <td><img src="../images/gambar310.png" class="laprak-img" alt="auth_service.dart"></td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>fakes.dart</code>: Menambahkan method sendPasswordReset pada FakeAuthService untuk menyesuaikan kontrak autentikasi saat
+                                                    pengujian</td>
+                                                <td><img src="../images/gambar311.png" class="laprak-img" alt="fakes.dart"></td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>login_page.dart</code>: Validasi format email sebelum mengirimkan tautan reset password</td>
+                                                <td><img src="../images/gambar312.png" class="laprak-img" alt="login_page.dart"></td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>login_page.dart</code>: Menambahkan tombol Lupa Password? yang hanya ditampilkan pada mode masuk</td>
+                                                <td><img src="../images/gambar313.png" class="laprak-img" alt="login_page.dart"></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <p>Berikut merupakan hasil implementasi fitur Lupa Password pada aplikasi ResepKu. Pengguna dapat menekan tombol Lupa password? pada halaman Login 
+                                        untuk mengirimkan tautan reset password ke email yang dimasukkan. Sebelum mengirimkan email, aplikasi memeriksa format email terlebih dahulu. 
+                                        Setelah proses pengiriman dilakukan, aplikasi menampilkan notifikasi melalui SnackBar yang menginformasikan bahwa tautan reset password telah dikirim.
+                                    </p>    
+                                    <div class="text-center mb-2">
+                                        <img src="../images/gambar314.png" class="laprak-img d-block mx-auto" alt="Tampilan tombol Lupa password? dan SnackBar setelah pengguna menekan tombol.">
+                                        <p class="text-center">Tampilan tombol Lupa password? dan SnackBar setelah pengguna menekan tombol.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="step-item">
+                                <div class="step-num">2</div>
+                                <div class="step-content">
+                                    <h5>Latihan 2</h5>
+                                    <p>Menambahkan fitur ketuk dua kali pada foto resep di halaman DetailPage untuk menyimpan resep ke daftar favorit. Fitur ini menggunakan GestureDetector 
+                                        dan AnimationController untuk menampilkan animasi ikon hati yang membesar dengan efek elastis di atas foto ketika pengguna mengetuknya dua kali.
+                                    <table class="laprak-table">
+                                        <thead>
+                                            <tr><th>File Program</th><th>Dokumentasi Kode Program</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><code>detail_page.dart</code>: Mengatur AnimationController dan Tween untuk menghasilkan animasi ikon hati dengan efek elastis</td>
+                                                <td><img src="../images/gambar315.png" class="laprak-img" alt="detail_page.dart"></td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>detail_page.dart</code>: Menambahkan fungsi ketuk dua kali untuk menyimpan resep ke favorit serta mengatur pembersihan AnimationController</td>
+                                                <td><img src="../images/gambar316.png" class="laprak-img" alt="detail_page.dart"></td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>detail_page.dart</code>: Menambahkan GestureDetector dan ScaleTransition untuk menampilkan animasi ikon hati di tengah foto ketika pengguna 
+                                                     mengetuk dua kali
+                                                </td>
+                                                <td><img src="../images/gambar317.png" class="laprak-img" alt="detail_page.dart"></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <p>Berikut merupakan hasil implementasi fitur ketuk dua kali untuk menambahkan resep ke favorit pada aplikasi ResepKu. Pengguna dapat mengetuk foto resep dua kali 
+                                        untuk menambahkan resep ke favorit, disertai animasi ikon hati yang muncul di tengah foto.
+                                    </p>
+                                    <div class="row g-3 mb-2">
+                                        <div class="col-md-6">
+                                            <img src="../images/gambar318.png" class="laprak-img" alt="Tampilan foto resep dengan ikon hati putih setelah diketik dua kali.">
+                                            <p class="text-center">Tampilan foto resep dengan ikon hati putih setelah diketik dua kali.</p>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <img src="../images/gambar319.png" class="laprak-img" alt="Tampilan resep yang berhasil ditambahkan ke daftar favorit.">
+                                            <p class="text-center">Tampilan resep yang berhasil ditambahkan ke daftar favorit.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="step-item">
+                                <div class="step-num">3</div>
+                                <div class="step-content">
+                                    <h5>Latihan 3</h5>
+                                    <p>Mengimplementasikan penyimpanan data favorit menggunakan Cloud Firestore agar daftar favorit tersimpan berdasarkan 
+                                        akun pengguna. Data disimpan menggunakan UID pengguna, dilengkapi Security Rules untuk membatasi akses setiap akun terhadap datanya sendiri.
+                                    </p>
+                                    <table class="laprak-table">
+                                        <thead>
+                                            <tr><th>File Program</th><th>Dokumentasi Kode Program</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><code>firestore_favorite_store.dart</code>: Konstruktor, UID, dan lokasi koleksi favorit
+                                                </td>
+                                                <td><img src="../images/gambar320.png" class="laprak-img" alt="firestore_favorite_store.dart"></td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>firestore_favorite_store.dart</code>: Mengambil dan menyimpan data favorit
+                                                </td>
+                                                <td><img src="../images/gambar321.png" class="laprak-img" alt="firestore_favorite_store.dart"></td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>firestore_favorite_store.dart</code>: Menghapus dan memperbarui data favorit
+                                                </td>
+                                                <td><img src="../images/gambar322.png" class="laprak-img" alt="firestore_favorite_store.dart"></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <p>Berikut merupakan hasil implementasi penyimpanan favorit menggunakan Cloud Firestore pada aplikasi ResepKu. Pengujian dilakukan 
+                                        menggunakan dua akun berbeda pada perangkat yang sama untuk memastikan daftar favorit setiap akun tersimpan secara terpisah.
+                                    </p>
+                                    <div class="row g-3 mb-2">
+                                        <div class="col-md-6">
+                                            <img src="../images/gambar323.png" class="laprak-img" alt="Aplikasi dengan akun pertama dan favoritnya.">
+                                            <p class="text-center">Aplikasi dengan akun pertama dan favoritnya.</p>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <img src="../images/gambar324.png" class="laprak-img" alt="Aplikasi dengan akun kedua dan favorit yang berbeda.">
+                                            <p class="text-center">Aplikasi dengan akun kedua dan favorit yang berbeda.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    
+
+                    <!-- G. Repository Github -->
+                    <div class="laprak-card" id="github">
+                        <div class="card-header-custom">
+                            <div class="section-letter">G</div>
+                            <h3>Repository Github</h3>
+                        </div>
+                        <div class="card-body-custom">
+                            <p>Kode project praktikum dapat diakses melalui repository Github berikut.</p>
+                            <a href="https://github.com/amelianiisrina/2411532009_KelasA_AppMob_ResepKu/tree/praktikum-10" class="btn-pink" target="_blank">
+                                <i class="bi bi-github"></i> Buka Github
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="container text-center mt-5">
+                        <a href="../apmob.html" class="btn-pink" target="_blank"><i class="bi bi-arrow-left"></i>BACK</a>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="footer">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-6 mb-4 mb-md-0">
+                            <h5>Niisrina Amelia</h5>
+                            <p>A computer science student who loves trying out new things and exploring creative ideas. Based in Padang, Indonesia.</p>
+                            <p style="font-size:0.82rem;">&copy; 2025 Niisrina Amelia. All rights reserved.</p>
+                        </div>
+
+                        <div class="col-6">
+                            <h5 class="text-center mb-4">Contact</h5>
+                            <div class="row justify-content-center g-3">
+                                <div class="col-3 d-flex justify-content-center contact-icon">
+                                    <a href="https://www.instagram.com/rnliea?igsh=ODRmOW8xZ2VuMGZ5" target="_blank" style="text-decoration: none;">
+                                        <i class="bi bi-instagram" style="font-size: 40px"></i>
+                                    </a>
+                                </div>
+
+                                <div class="col-3 d-flex justify-content-center contact-icon">
+                                    <a href="https://id.linkedin.com/in/niisrina-amelia-41481531b" target="_blank" style="text-decoration: none;">
+                                        <i class="bi bi-linkedin" style="font-size: 40px"></i>
+                                    </a>
+                                </div>
+
+                                <div class="col-3 d-flex justify-content-center contact-icon">
+                                    <a href="mailto:amelianiisrina@gmail.com" style="text-decoration: none;">
+                                        <i class="bi bi-envelope-at" style="font-size: 40px"></i>
+                                    </a>
+                                </div>
+
+                                <div class="col-3 d-flex justify-content-center contact-icon">
+                                    <a href="https://discordapp.com/users/1295724095627067434" style="text-decoration: none;">
+                                        <i class="bi bi-discord" style="font-size: 40px"></i>
+                                    </a>
+                                </div> 
+                            </div>
+                        </div>
+                    </div>  
+                </div>
+            </section>
+</body>
+</html>
+                            
