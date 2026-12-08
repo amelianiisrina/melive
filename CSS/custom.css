@@ -87,14 +87,21 @@ body {
         .contact-icon i { font-size: 36px; }
 
 /* Scroll Animation */
-        .fade-up {
+        .anim-ready .fade-up {
             opacity: 0;
             transform: translateY(24px);
             transition: opacity 0.55s ease, transform 0.55s ease;
         }
-        .fade-up.visible {
+        .anim-ready .fade-up.visible {
             opacity: 1;
             transform: translateY(0);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .anim-ready .fade-up {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
         }
 
 /* Settingan Halaman Home */
